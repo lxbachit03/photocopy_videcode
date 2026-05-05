@@ -1,0 +1,17 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F6F1E8"/>
+  <rect x="70" y="70" width="1060" height="490" rx="28" fill="#FFFDF8" stroke="#C8612F" stroke-width="4"/>
+  <rect x="120" y="128" width="220" height="56" rx="28" fill="#17313B"/>
+  <text x="155" y="165" fill="#F6F1E8" font-family="Arial, sans-serif" font-size="26" font-weight="700">PHOTOCOPY</text>
+  <text x="120" y="280" fill="#17313B" font-family="Georgia, serif" font-size="72" font-weight="700">Print-ready pages</text>
+  <text x="120" y="360" fill="#17313B" font-family="Georgia, serif" font-size="72" font-weight="700">for fast-moving teams</text>
+  <text x="120" y="428" fill="#5F5A53" font-family="Arial, sans-serif" font-size="34">Photocopying, binding, and document finishing with a cleaner digital experience.</text>
+  <rect x="120" y="476" width="264" height="62" rx="31" fill="#C8612F"/>
+  <text x="165" y="515" fill="#FFFDF8" font-family="Arial, sans-serif" font-size="28" font-weight="700">See Services</text>
+  <rect x="816" y="140" width="224" height="300" rx="20" fill="#17313B"/>
+  <rect x="850" y="180" width="156" height="24" rx="12" fill="#F6F1E8"/>
+  <rect x="850" y="224" width="120" height="16" rx="8" fill="#D0C9BE"/>
+  <rect x="850" y="258" width="120" height="16" rx="8" fill="#D0C9BE"/>
+  <rect x="850" y="312" width="156" height="52" rx="14" fill="#C8612F"/>
+  <text x="876" y="345" fill="#FFFDF8" font-family="Arial, sans-serif" font-size="24" font-weight="700">Same-day print</text>
+</svg>
