@@ -1,6 +1,6 @@
 # Frontend
 
-SEO-first TanStack Start app for the Photocopy marketing site.
+Ứng dụng TanStack Start cho website `Photocopy Hoàng Dung`, ưu tiên nội dung tiếng Việt và SEO cho nhu cầu in ấn toàn quốc.
 
 ## Local Development
 
@@ -22,17 +22,16 @@ yarn preview
 
 - Route-level metadata lives in `src/lib/seo.ts`
 - The homepage is the main indexable page
-- `/demo` is marked `noindex`
 - `robots.txt` is served from `src/routes/robots[.]txt.ts`
 - `sitemap.xml` is served from `src/routes/sitemap[.]xml.ts`
 - The social preview image is `public/og-default.svg`
 
 ## Production Setup
 
-Set a real canonical origin before deployment:
+Thiết lập domain thật trước khi deploy:
 
 ```bash
 VITE_SITE_URL=https://your-domain.example
 ```
 
-If `VITE_SITE_URL` is omitted, the app falls back to `https://example.com`, which is only suitable for local development.
+Nếu chưa cấu hình `VITE_SITE_URL`, ứng dụng sẽ dùng `https://example.com` làm giá trị mặc định cho canonical và sitemap. Giá trị này chỉ phù hợp cho local development.

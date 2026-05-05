@@ -1,13 +1,13 @@
 const fallbackSiteUrl = 'https://example.com'
 
 export const siteConfig = {
-  name: 'Photocopy',
-  title: 'Photocopy | Fast Print and Document Finishing',
+  name: 'Photocopy Hoàng Dung',
+  title: 'Photocopy Hoàng Dung | In ấn, photocopy và giao hàng toàn quốc',
   description:
-    'Photocopy helps teams turn files into sharp, ready-to-use print materials with clear pricing, reliable turnaround, and modern document finishing.',
+    'Photocopy Hoàng Dung nhận in ấn, photocopy tài liệu, in name card, tờ rơi, menu, catalogue và decal tem nhãn với hỗ trợ báo giá nhanh và giao hàng toàn quốc.',
   siteUrl: import.meta.env.VITE_SITE_URL || fallbackSiteUrl,
   ogImagePath: '/og-default.svg',
-  socialHandle: '@photocopy',
+  socialHandle: '',
 }
 
 export function toAbsoluteUrl(path: string) {
@@ -43,7 +43,9 @@ export function buildMeta(options?: {
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
       { name: 'twitter:image', content: ogImage },
-      { name: 'twitter:site', content: siteConfig.socialHandle },
+      ...(siteConfig.socialHandle
+        ? [{ name: 'twitter:site', content: siteConfig.socialHandle }]
+        : []),
     ],
     links: [{ rel: 'canonical', href: canonical }],
   }

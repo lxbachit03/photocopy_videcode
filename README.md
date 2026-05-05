@@ -1,6 +1,6 @@
-# Photocopy Vibecode
+# Photocopy Hoàng Dung
 
-This repository currently contains a TanStack Start frontend in [`frontend/`](./frontend).
+Website TanStack Start cho dịch vụ in ấn và photocopy, định hướng nội dung tiếng Việt và hỗ trợ báo giá toàn quốc.
 
 ## Run
 
@@ -12,4 +12,4 @@ yarn dev
 
 ## Docs
 
-The implementation plan for the SEO-first setup is in [`docs/frontend-seo-plan.md`](./docs/frontend-seo-plan.md).
+Tài liệu kế hoạch hiện tại nằm ở [`docs/frontend-seo-plan.md`](./docs/frontend-seo-plan.md).

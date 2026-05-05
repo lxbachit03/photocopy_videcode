@@ -1,203 +1,375 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { buildMeta } from '../lib/seo'
 
 export const Route = createFileRoute('/')({
   head: () =>
     buildMeta({
-      title: 'Fast Print and Document Finishing',
+      title: 'Photocopy Hoàng Dung',
       description:
-        'Photocopy offers clean photocopying, booklet printing, and document finishing for teams that need reliable turnaround without the usual friction.',
+        'Photocopy Hoàng Dung nhận photocopy tài liệu, in name card, tờ rơi, menu, catalogue, decal tem nhãn và gia công sau in với hỗ trợ báo giá nhanh, giao hàng toàn quốc.',
       path: '/',
     }),
   component: HomePage,
 })
 
-const serviceCards = [
-  {
-    title: 'Everyday photocopying',
-    copy: 'High-volume black-and-white and color runs with duplex, staple, and sorted set options.',
-  },
-  {
-    title: 'Presentation printing',
-    copy: 'Sharper paper stocks, booklet finishing, and polished board-pack output for client-facing work.',
-  },
-  {
-    title: 'Document finishing',
-    copy: 'Binding, laminating, tabbing, and cover options that make operational paperwork easier to use.',
-  },
+const categoryLinks = [
+  'Danh thiếp cao cấp',
+  'Tờ rơi & Brochure',
+  'Bao bì & Hộp giấy',
+  'Sticker & Decal',
+  'Túi giấy',
+  'Catalogue & Sách',
 ]
 
-const processSteps = [
-  'Send the file set and turnaround target.',
-  'Confirm print specs with a plain-language job summary.',
-  'Receive packed, labeled documents ready for handoff or pickup.',
+const navLinks = [
+  'Trang chủ',
+  'Sản phẩm',
+  'Bảng giá',
+  'Liên hệ',
 ]
 
-const trustPoints = [
-  'Same-day options for urgent internal print runs',
-  'Clear spec confirmation before production starts',
-  'Consistent output for recurring document batches',
+const filterTags = ['Tất cả sản phẩm', 'Cán mờ', 'Ép kim', 'Giấy mỹ thuật']
+
+const products = [
+  {
+    title: 'Danh thiếp cán mờ 2 mặt',
+    description: 'Giấy Couche 300gsm cao cấp, bề mặt mịn và phù hợp cho đội ngũ bán hàng, văn phòng, showroom.',
+    badges: ['Couche 300', 'Cán mờ'],
+    tag: 'Bán chạy',
+    image:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCh-897rP3zIMB3bhJJHNsmbc7-fwRDBmtw-4aAPP4j7kjGv8xyQeP04RpDEoBY16CU6yHecikOSG8ltHAEd54dtDvlOHN2Ss2d1omoB8QE_60MT9a1F-OCKJmyZ6ZkVd0NnxTlFW1iB2TkLL3jcOh-YCyrC3vYHKIe3tLXABRxPEXrhXx-j66dhFj9b3CXArzzv1Ea9sq9BL88TifKGJujvtrEo7j7eSTfQs8Jwr5i2PRNOLhOuyXEBvonSrHczcYIpPdBGENpvxrv',
+  },
+  {
+    title: 'Danh thiếp ép kim',
+    description: 'Phù hợp cho thương hiệu cần cảm giác sang hơn với bề mặt mỹ thuật và chi tiết ép kim tinh xảo.',
+    badges: ['Mỹ thuật', 'Ép kim'],
+    tag: 'Cao cấp',
+    image:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDP4lOxrHqg8jYaikiivojMfDiwkx359sPK9eKhyEsiFbW4QFOllbZEsWM1qmZR5kT8Gz1YyoacAMcW5tXCpYH1ieB8V1_Wa-wKHZEPLgTIGHaoCYkzou-UxAvLRPLr-7rlxD96yLK1viEmhorVMtNblrJiAlMVIjevVv2Y5oBdRfR3yYEbuvXodBhWgzqfT0T-O03-hpZMq9o6P9-Bom-Ec9NAg9f4OcGlMCO4WSJjIBHWcqMqNHAyu-X0Vp_xPzXK4gzb5A2H6Qp-',
+  },
+  {
+    title: 'Danh thiếp phủ UV',
+    description: 'Tạo điểm nhấn sáng bóng trên logo hoặc họa tiết để card visit nổi bật hơn khi trao tay.',
+    badges: ['UV định hình', 'Mỹ thuật'],
+    tag: 'Mới',
+    image:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuD1WMMQrRb8nLhbq6qNcvhWRbvHMbCv6yFe-Szh8wvKKRS48a-M3z7lhyC3dS5hEYpuh1p9nF1dJiYxLS-ui0rf9HfaqHY2IkEbjjGa6kO4a82aTPBdNUPCaGohTMtjqRo0Qwum7eIF7a8wRM6OnQV4tBANjcMc5lYaX_-7vyd7Sihg4Tl2rSXg9M-nZPWQ54yxh-b4r_fmkvLmNeP9zVFc9XuiioAv0VLzun7mmBhvpS6cR_AVwc2zPiXOEPg_ipKhg4LehhDgHsth',
+  },
+  {
+    title: 'Danh thiếp giấy Kraft',
+    description: 'Phong cách mộc, gần gũi, phù hợp cho cửa hàng thủ công, quán cafe hoặc sản phẩm handmade.',
+    badges: ['Kraft', 'Eco-friendly'],
+    image:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDnhrQHvWs9s84jZoRT3mZAGTxRFBT5iN9x_Pr4SiaXEYML489hU4eaf5vkb4Fd-ajOEhKP3HnP-uShYgo6m2yFBZN0jFEMWDA-XsJoyJbYz-mHPuhjEJBl2A6s_zoX2Hs0EcNOUR8pnHV6NMNYZVNECZ1sI8ErBTbf8is4tw5e0nxBXmAavfl5dcF5RL6BkPLQZjckteoGsV6R5MWPZrXj3t7Sx2Wh7emkD1LTYx6UTgqVrSwqCbi94NpQMi7jh4MhoHeLRR3_wpCA',
+  },
+  {
+    title: 'Danh thiếp nhựa trong',
+    description: 'Card PVC trong suốt, bền và chống nước, dành cho thương hiệu cần hình ảnh khác biệt.',
+    badges: ['Nhựa PVC', 'Chống nước'],
+    image:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCV6mnnwEsHXHGEhpCf9Q8K2Ej7V9-fPhPQG7iub3BqLOH04YtUT5kiK8I5pxyw2yumg7DVK_lpr8zwDHMIdkoOrHE_hW_ogYQwYh7o0bc9dH75pD4Mr5q-rF97SoMRMo3b0cMQaJLqoFphkjcaDseb2xcxSNudyadHHLdCUReqT1ditdoDMIv07QCQjnuWBpq9tzcham-ci_1LwI2Q-qlhnydZTtOgFUAkI8K8y5S1icIUNafntc5bfkyK3E8ycbr_zYiSm7jzRYce',
+  },
+  {
+    title: 'Danh thiếp dập nổi',
+    description: 'Hiệu ứng bề mặt nổi tạo cảm giác cao cấp hơn khi cầm thực tế và tăng độ nhận diện thương hiệu.',
+    badges: ['Dập nổi', '3D Effect'],
+    image:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBk1lcN5F8PPQn-zCRX-YQuzbtNhxRk_3eNiE6I4F4g8MpbMf3qRLD_LCDbJiNcIMEigBxAdXrPkYP-aQeHW5BPO7-FFjtWpIco-NNaI59dibFO-_ziTZWNh7rsoWoabuV619WF0sZkqcD8KX7wBqxxej0zwCTBjFA218mdLF04hKXq1TvGZoVwxVNbwsvUCcpckpppTtZULhK_yqGR6UalK_OEDdPrSiOQoOVRNrIh-xPLL0mDsZCDSvGp2KSetVF-qtiwcetQdo6d',
+  },
 ]
 
 function HomePage() {
   return (
-    <main>
-      <section className="hero-shell">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-18 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="space-y-7">
-            <p className="eyebrow">Print operations, simplified</p>
-            <h1 className="max-w-3xl font-serif text-5xl leading-[0.95] text-[color:var(--ink)] sm:text-6xl lg:text-7xl">
-              Fast photocopy and print work for teams with real deadlines
-            </h1>
-            <p className="max-w-2xl text-lg leading-8 text-[color:var(--muted)] sm:text-xl">
-              Photocopy turns dense print jobs into a cleaner workflow with clearer specs, stronger
-              finishing, and reliable turnaround for office packs, training material, and client
-              presentations.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a className="button-primary" href="#services">
-                Explore services
-              </a>
-              <Link className="button-secondary" to="/demo">
-                Preview the UI system
-              </Link>
+    <>
+      <header className="sticky top-0 z-50 w-full border-b border-[var(--card-border)] bg-white/90 px-4 py-3 backdrop-blur-md md:px-10 lg:px-20">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8">
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4 text-text-main">
+              <img
+                alt="Logo Photocopy Hoàng Dung"
+                className="h-12 w-auto object-contain"
+                src="/images/logo.svg"
+              />
             </div>
-            <ul className="grid gap-3 pt-4 text-sm text-[color:var(--ink)] sm:grid-cols-3">
-              {trustPoints.map((point) => (
-                <li
-                  className="rounded-2xl border border-[color:var(--line)] bg-white/80 px-4 py-4 shadow-[0_10px_24px_rgba(23,49,59,0.05)]"
-                  key={point}
+            <nav className="hidden items-center gap-8 lg:flex">
+              {navLinks.map((item) => (
+                <a
+                  className={`text-sm transition-colors hover:text-primary ${item === 'Sản phẩm' ? 'border-b-2 border-primary pb-1 font-bold text-primary' : 'font-medium'}`}
+                  href={item === 'Liên hệ' ? '#contact' : '#'}
+                  key={item}
                 >
-                  {point}
-                </li>
+                  {item}
+                </a>
               ))}
+            </nav>
+          </div>
+          <div className="flex flex-1 items-center justify-end gap-4">
+            <label className="hidden h-10 min-w-40 max-w-64 flex-col md:flex">
+              <div className="flex h-full w-full flex-1 items-stretch rounded-lg border border-[var(--card-border)] bg-white">
+                <div className="flex items-center justify-center pl-4 text-text-muted">
+                  <span className="material-symbols-outlined text-[20px]">search</span>
+                </div>
+                <input
+                  className="form-input w-full border-none bg-transparent text-sm text-text-main placeholder:text-text-muted focus:ring-0"
+                  placeholder="Tìm sản phẩm in ấn..."
+                  value=""
+                />
+              </div>
+            </label>
+            <button className="flex h-10 min-w-[120px] cursor-pointer items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-text-main shadow-sm transition-all hover:brightness-105">
+              <span>Nhận báo giá</span>
+            </button>
+            <a
+              className="flex size-10 items-center justify-center rounded-full border border-[var(--card-border)] bg-white text-text-main"
+              href="https://zalo.me/0983959195"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span className="material-symbols-outlined text-[20px]">chat</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto flex max-w-[1440px] flex-col gap-6 p-4 md:p-8 lg:flex-row lg:p-10">
+        <aside className="w-full shrink-0 flex-col gap-6 lg:flex lg:w-72">
+          <div className="rounded-2xl border border-white/50 bg-sidebar-bg p-6 shadow-sm">
+            <div className="mb-6 flex flex-col">
+              <h1 className="text-xl font-extrabold text-text-main">Danh Mục Sản Phẩm</h1>
+              <div className="mt-2 h-1 w-10 rounded-full bg-primary"></div>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              {categoryLinks.map((item, index) => (
+                <a className={index === 0 ? 'sidebar-active' : 'sidebar-item'} href="#products" key={item}>
+                  <span className="material-symbols-outlined text-[20px] text-text-muted">
+                    {index === 0
+                      ? 'credit_card'
+                      : index === 1
+                        ? 'description'
+                        : index === 2
+                          ? 'inventory_2'
+                          : index === 3
+                            ? 'label'
+                            : index === 4
+                              ? 'shopping_bag'
+                              : 'menu_book'}
+                  </span>
+                  <p className="text-sm font-medium">{item}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="group relative overflow-hidden rounded-2xl border border-white/20 bg-promo-tag p-6 text-text-main shadow-sm">
+            <div className="relative z-10">
+              <h3 className="mb-2 text-lg font-bold">Ưu đãi hôm nay</h3>
+              <p className="mb-4 text-sm text-text-main/80">
+                Giảm ngay 15% cho khách hàng mới đặt in lần đầu và hỗ trợ tư vấn nhanh qua Zalo.
+              </p>
+              <button className="rounded-lg bg-white px-4 py-2 text-xs font-bold text-text-main transition-shadow hover:shadow-md">
+                Khám phá ngay
+              </button>
+            </div>
+            <div className="absolute -bottom-4 -right-4 opacity-20 transition-transform group-hover:scale-110">
+              <span className="material-symbols-outlined text-[100px]">auto_awesome</span>
+            </div>
+          </div>
+        </aside>
+
+        <div className="flex flex-1 flex-col" id="products">
+          <div className="mb-4 flex flex-wrap items-center gap-2 px-2">
+            <a className="text-sm font-medium text-text-muted hover:text-primary" href="#">
+              Trang chủ
+            </a>
+            <span className="material-symbols-outlined text-[16px] text-text-muted">chevron_right</span>
+            <a className="text-sm font-medium text-text-muted hover:text-primary" href="#">
+              Sản phẩm
+            </a>
+            <span className="material-symbols-outlined text-[16px] text-text-muted">chevron_right</span>
+            <span className="text-sm font-bold text-text-main">Danh thiếp</span>
+          </div>
+
+          <div className="mb-8 flex flex-col justify-between px-2 md:flex-row md:items-end">
+            <div>
+              <h1 className="text-3xl font-extrabold leading-tight text-text-main">
+                Danh thiếp & Card Visit
+              </h1>
+              <p className="mt-2 max-w-2xl text-text-muted">
+                Dịch vụ in danh thiếp chuyên nghiệp cho doanh nghiệp, cửa hàng và cá nhân cần sản
+                phẩm đẹp, rõ thông tin và dễ tạo ấn tượng khi gặp khách hàng.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3 px-2 pb-6">
+            {filterTags.map((item, index) => (
+              <button
+                className={`flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg px-4 ${
+                  index === 0
+                    ? 'bg-primary px-6 font-bold text-text-main shadow-sm transition-all hover:brightness-105'
+                    : 'border border-[var(--card-border)] bg-white hover:border-primary'
+                }`}
+                key={item}
+              >
+                <p className={`text-sm ${index === 0 ? '' : 'font-medium text-text-main'}`}>{item}</p>
+                {index !== 0 ? (
+                  <span className="material-symbols-outlined text-[20px] text-text-muted">expand_more</span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 px-2 md:grid-cols-2 xl:grid-cols-3">
+            {products.map((product) => (
+              <div className="product-card overflow-hidden rounded-xl" key={product.title}>
+                <div className="relative aspect-[4/3] bg-gray-100">
+                  <img
+                    alt={product.title}
+                    className="h-full w-full object-cover"
+                    src={product.image}
+                  />
+                  {product.tag ? (
+                    <div className="absolute right-3 top-3">
+                      <span className="rounded-lg bg-promo-tag px-2.5 py-1.5 text-[10px] font-bold uppercase text-text-main shadow-sm">
+                        {product.tag}
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+                <div className="flex flex-col gap-3 p-5">
+                  <h3 className="text-lg font-bold text-text-main">{product.title}</h3>
+                  <p className="line-clamp-2 text-sm text-text-muted">{product.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.badges.map((badge) => (
+                      <span
+                        className="rounded-md bg-sidebar-bg px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-text-main"
+                        key={badge}
+                      >
+                        {badge}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex flex-col gap-2">
+                    <a
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-extrabold text-text-main transition-all hover:brightness-105"
+                      href="https://zalo.me/0983959195"
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">chat</span>
+                      Tư vấn qua Zalo
+                    </a>
+                    <button className="h-11 w-full rounded-lg border-2 border-primary/40 text-sm font-bold text-text-main transition-colors hover:bg-primary/10">
+                      Xem chi tiết
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 flex items-center justify-center gap-2 px-2 py-6">
+            <button className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary">
+              <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+            </button>
+            <button className="flex size-10 items-center justify-center rounded-lg bg-primary font-extrabold text-text-main shadow-sm">
+              1
+            </button>
+            <button className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary">
+              2
+            </button>
+            <button className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary">
+              3
+            </button>
+            <span className="px-2">...</span>
+            <button className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary">
+              12
+            </button>
+            <button className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary">
+              <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer
+        className="footer-section mt-20 border-t border-[var(--card-border)] bg-white px-4 py-16 md:px-10 lg:px-20"
+        id="contact"
+      >
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 md:grid-cols-4">
+          <div className="col-span-1 md:col-span-1">
+            <div className="mb-6 flex items-center gap-3">
+              <img
+                alt="Logo Photocopy Hoàng Dung"
+                className="h-12 w-auto object-contain"
+                draggable={false}
+                src="/images/logo.svg"
+              />
+            </div>
+            <p className="text-sm leading-relaxed text-text-muted">
+              Dịch vụ in ấn cho nhu cầu thực tế: danh thiếp, tờ rơi, catalogue, decal tem nhãn và
+              nhiều hạng mục khác, hỗ trợ tư vấn nhanh trên toàn quốc.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
+              Sản phẩm chính
+            </h4>
+            <ul className="flex flex-col gap-3 text-sm text-text-muted">
+              <li><span>In Danh Thiếp</span></li>
+              <li><span>In Bao Bì & Hộp</span></li>
+              <li><span>In Tờ Rơi, Voucher</span></li>
+              <li><span>In Catalogue & Sách</span></li>
             </ul>
           </div>
 
-          <aside className="relative">
-            <div className="absolute inset-x-8 inset-y-10 rounded-full bg-[color:var(--accent-soft)] blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-[color:var(--line)] bg-[linear-gradient(160deg,rgba(255,253,248,1),rgba(246,241,232,0.92))] p-6 shadow-[0_28px_80px_rgba(23,49,59,0.12)] sm:p-8">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-sm uppercase tracking-[0.28em] text-[color:var(--muted)]">
-                    Featured workflow
-                  </p>
-                  <p className="mt-3 font-serif text-3xl text-[color:var(--ink)]">
-                    Board meeting packs
-                  </p>
-                </div>
-                <span className="rounded-full bg-[color:var(--ink)] px-4 py-2 text-sm font-semibold text-[color:var(--paper)]">
-                  24h turnaround
-                </span>
-              </div>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[1.5rem] bg-white p-5">
-                  <p className="text-sm text-[color:var(--muted)]">Volume</p>
-                  <p className="mt-2 text-3xl font-semibold text-[color:var(--ink)]">480 pages</p>
-                </div>
-                <div className="rounded-[1.5rem] bg-white p-5">
-                  <p className="text-sm text-[color:var(--muted)]">Finish</p>
-                  <p className="mt-2 text-3xl font-semibold text-[color:var(--ink)]">Tabbed sets</p>
-                </div>
-                <div className="rounded-[1.5rem] bg-white p-5 sm:col-span-2">
-                  <p className="text-sm text-[color:var(--muted)]">Why teams use it</p>
-                  <p className="mt-3 text-lg leading-8 text-[color:var(--ink)]">
-                    Large internal jobs move faster when the specs are obvious, the output is
-                    labeled, and nobody needs to chase last-minute finishing details.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-6 py-18 sm:px-10" id="services">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Core services</p>
-          <h2 className="mt-3 font-serif text-4xl text-[color:var(--ink)] sm:text-5xl">
-            Print services designed around practical document work
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-[color:var(--muted)]">
-            The first release focuses on the search intent that matters most: photocopying,
-            printing, finishing, and dependable delivery for repeat document production.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {serviceCards.map((card) => (
-            <article
-              className="rounded-[1.75rem] border border-[color:var(--line)] bg-white p-6 shadow-[0_18px_40px_rgba(23,49,59,0.06)]"
-              key={card.title}
-            >
-              <h3 className="font-serif text-2xl text-[color:var(--ink)]">{card.title}</h3>
-              <p className="mt-4 text-base leading-7 text-[color:var(--muted)]">{card.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-8 sm:px-10 lg:grid-cols-[0.9fr_1.1fr]">
-        <article className="rounded-[2rem] bg-[color:var(--ink)] p-8 text-[color:var(--paper)] shadow-[0_20px_60px_rgba(23,49,59,0.18)]">
-          <p className="eyebrow text-[color:var(--paper-soft)]">Typical pricing signal</p>
-          <h2 className="mt-3 font-serif text-4xl">Clear specs reduce wasted print spend</h2>
-          <p className="mt-5 text-lg leading-8 text-[color:var(--paper-soft)]">
-            Teams usually lose time and budget on unclear output requirements. Photocopy pushes
-            spec confirmation upfront so large jobs do not need to be rerun.
-          </p>
-          <div className="mt-8 rounded-[1.5rem] bg-white/8 p-5">
-            <p className="text-sm uppercase tracking-[0.22em] text-[color:var(--paper-soft)]">
-              Common request
-            </p>
-            <p className="mt-3 text-3xl font-semibold">Training binders</p>
-            <p className="mt-3 text-base leading-7 text-[color:var(--paper-soft)]">
-              Duplex printing, tab dividers, clear cover, and sorted pickup batches.
-            </p>
+          <div>
+            <h4 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
+              Khách hàng
+            </h4>
+            <ul className="flex flex-col gap-3 text-sm text-text-muted">
+              <li><span>Chính sách vận chuyển</span></li>
+              <li><span>Hướng dẫn file thiết kế</span></li>
+              <li><span>Thanh toán linh hoạt</span></li>
+              <li><span>Giải đáp thắc mắc</span></li>
+            </ul>
           </div>
-        </article>
 
-        <article className="rounded-[2rem] border border-[color:var(--line)] bg-[color:var(--paper-strong)] p-8">
-          <p className="eyebrow">How it works</p>
-          <ol className="mt-6 grid gap-4">
-            {processSteps.map((step, index) => (
-              <li
-                className="flex gap-4 rounded-[1.5rem] bg-white p-5 shadow-[0_12px_28px_rgba(23,49,59,0.05)]"
-                key={step}
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)] font-semibold text-white">
-                  {index + 1}
-                </span>
-                <p className="pt-1 text-lg leading-7 text-[color:var(--ink)]">{step}</p>
+          <div>
+            <h4 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
+              Liên hệ ngay
+            </h4>
+            <ul className="flex flex-col gap-4 text-sm text-text-muted">
+              <li className="flex items-start gap-3">
+                <span className="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+                <span>Nhận in và giao hàng toàn quốc</span>
               </li>
-            ))}
-          </ol>
-        </article>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-6 py-18 sm:px-10" id="contact">
-        <div className="rounded-[2.25rem] border border-[color:var(--line)] bg-white p-8 shadow-[0_20px_70px_rgba(23,49,59,0.08)] sm:p-10">
-          <p className="eyebrow">Ready to launch</p>
-          <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <h2 className="font-serif text-4xl text-[color:var(--ink)] sm:text-5xl">
-                Start with a homepage that can rank before the backend exists
-              </h2>
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted)]">
-                This first setup prioritizes crawlable content, canonical metadata, sitemap
-                coverage, and a lean page structure so SEO work starts at the same time as the
-                product shell.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <a className="button-primary" href="mailto:hello@photocopy.example">
-                Contact sales
-              </a>
-              <Link className="button-secondary" to="/demo">
-                Review interface states
-              </Link>
-            </div>
+              <li className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[20px] text-primary">call</span>
+                <span className="font-bold text-text-main">0983 959 195</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[20px] text-primary">mail</span>
+                <span>photocopyhoangdung1974@gmail.com</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[20px] text-primary">schedule</span>
+                <span>7:00 - 18:00</span>
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
-    </main>
+
+        <div className="mx-auto mt-16 flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-[var(--card-border)] pt-8 text-xs text-text-muted md:flex-row">
+          <p>© 2024 Photocopy Hoàng Dung. Thiết kế giao diện catalog cho dịch vụ in ấn.</p>
+          <div className="flex gap-6">
+            <a className="hover:text-primary" href="https://zalo.me/0983959195">Zalo</a>
+            <a className="hover:text-primary" href="tel:0983959195">Điện thoại</a>
+            <a className="hover:text-primary" href="mailto:photocopyhoangdung1974@gmail.com">Email</a>
+          </div>
+        </div>
+      </footer>
+    </>
   )
 }

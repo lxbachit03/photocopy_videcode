@@ -1,51 +1,47 @@
-# SEO-First TanStack Start Setup In `frontend/`
+# Vietnamese Nationwide Homepage For `Photocopy Hoàng Dung`
 
 ## Summary
 
-Create the TanStack Start app inside a new `frontend/` folder instead of the repo root, and record the agreed implementation plan under `docs/`. The first setup is SEO-first: frontend-only, static-content-driven, self-hosted Node-friendly, Tailwind CSS, strict TypeScript, and Yarn.
+Rewrite the app into a Vietnamese-first nationwide print-service homepage for `Photocopy Hoàng Dung`. Keep the app frontend-only, place all commercial content on `/`, remove `/demo`, and prioritize real quote/contact channels over placeholder product messaging.
 
 ## Key Changes
 
-- `frontend/` contains the TanStack Start application.
-- `docs/` stores planning and implementation notes for the frontend setup.
-- The app uses:
-  - TanStack Start
-  - Yarn
-  - strict TypeScript
-  - Tailwind CSS
-  - SSR-friendly defaults for indexable marketing pages
-- V1 route structure:
-  - `/` as the primary SEO landing page
-  - `/demo` as a secondary noindex UI showcase
-- SEO baseline included from setup:
-  - per-route title and description
-  - canonical URLs
-  - Open Graph and Twitter metadata
+- Brand updated to `Photocopy Hoàng Dung`.
+- All public-facing copy is rewritten in Vietnamese.
+- `/` is the only public landing page in scope.
+- Homepage content is structured around:
+  - photocopy tài liệu
+  - in name card
+  - in tờ rơi, menu, catalogue
+  - in decal tem nhãn
+  - gia công sau in
+  - báo giá và giao hàng toàn quốc
+- Contact channels shown directly on the page:
+  - phone `0983959195`
+  - email `photocopyhoangdung1974@gmail.com`
+  - Zalo `0983959195`
+  - working hours `7:00 - 18:00`
+- SEO baseline remains:
+  - Vietnamese titles and descriptions
+  - canonical URL
+  - Open Graph metadata
   - `robots.txt`
   - `sitemap.xml`
-  - semantic heading hierarchy
-  - crawlable internal links
-- Content strategy:
-  - static in-repo content
-  - homepage targets photocopy and print-service intent
-  - no CMS, auth, API, or backend data layer in V1
 
 ## Acceptance Checks
 
 - `frontend/` installs and runs with Yarn
 - production build succeeds from `frontend/`
-- homepage metadata appears in rendered output
+- homepage metadata appears in Vietnamese in rendered output
 - `robots.txt` and `sitemap.xml` resolve correctly
 - homepage has one H1 and clean semantic section structure
-- `docs/` contains this plan document
+- `/demo` is removed from the public experience
 - root instructions point users to `frontend/`
 
 ## Deferred
 
-- schema-heavy SEO
-- service-page expansion
-- blog or content hub
+- backend quote submission
+- dedicated service detail pages
 - analytics
-- backend integration
 - automated tests
-- containerization details
+- schema-heavy SEO
