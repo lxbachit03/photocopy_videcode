@@ -18,6 +18,7 @@ import { Route as AdminProductsRouteImport } from './routes/admin/products'
 import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
 import { Route as AdminProductsEditRouteImport } from './routes/admin/products/edit'
+import { Route as AdminCategoriesEditRouteImport } from './routes/admin/categories/edit'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -64,27 +65,34 @@ const AdminProductsEditRoute = AdminProductsEditRouteImport.update({
   path: '/edit',
   getParentRoute: () => AdminProductsRoute,
 } as any)
+const AdminCategoriesEditRoute = AdminCategoriesEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AdminCategoriesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/categories': typeof AdminCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
   '/san-pham/danh-thiep': typeof SanPhamDanhThiepRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/categories/edit': typeof AdminCategoriesEditRoute
   '/admin/products/edit': typeof AdminProductsEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/categories': typeof AdminCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
   '/san-pham/danh-thiep': typeof SanPhamDanhThiepRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/categories/edit': typeof AdminCategoriesEditRoute
   '/admin/products/edit': typeof AdminProductsEditRoute
 }
 export interface FileRoutesById {
@@ -92,11 +100,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/categories': typeof AdminCategoriesRouteWithChildren
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
   '/san-pham/danh-thiep': typeof SanPhamDanhThiepRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/categories/edit': typeof AdminCategoriesEditRoute
   '/admin/products/edit': typeof AdminProductsEditRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/san-pham/danh-thiep'
     | '/admin/'
+    | '/admin/categories/edit'
     | '/admin/products/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/san-pham/danh-thiep'
     | '/admin'
+    | '/admin/categories/edit'
     | '/admin/products/edit'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/san-pham/danh-thiep'
     | '/admin/'
+    | '/admin/categories/edit'
     | '/admin/products/edit'
   fileRoutesById: FileRoutesById
 }
@@ -139,7 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminCategoriesRoute: typeof AdminCategoriesRouteWithChildren
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminProductsRoute: typeof AdminProductsRouteWithChildren
   SanPhamDanhThiepRoute: typeof SanPhamDanhThiepRoute
@@ -211,8 +223,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProductsEditRouteImport
       parentRoute: typeof AdminProductsRoute
     }
+    '/admin/categories/edit': {
+      id: '/admin/categories/edit'
+      path: '/edit'
+      fullPath: '/admin/categories/edit'
+      preLoaderRoute: typeof AdminCategoriesEditRouteImport
+      parentRoute: typeof AdminCategoriesRoute
+    }
   }
 }
+
+interface AdminCategoriesRouteChildren {
+  AdminCategoriesEditRoute: typeof AdminCategoriesEditRoute
+}
+
+const AdminCategoriesRouteChildren: AdminCategoriesRouteChildren = {
+  AdminCategoriesEditRoute: AdminCategoriesEditRoute,
+}
+
+const AdminCategoriesRouteWithChildren = AdminCategoriesRoute._addFileChildren(
+  AdminCategoriesRouteChildren,
+)
 
 interface AdminProductsRouteChildren {
   AdminProductsEditRoute: typeof AdminProductsEditRoute
@@ -230,7 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminCategoriesRoute: AdminCategoriesRouteWithChildren,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminProductsRoute: AdminProductsRouteWithChildren,
   SanPhamDanhThiepRoute: SanPhamDanhThiepRoute,

@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/admin/categories')({
   head: () => ({
@@ -45,6 +45,12 @@ const categories = [
 ] as const
 
 function AdminCategoriesPage() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+
+  if (pathname.startsWith('/admin/categories/')) {
+    return <Outlet />
+  }
+
   return (
     <div
       className="min-h-screen bg-[#f6f7f8] text-[#0f172a]"
@@ -172,9 +178,12 @@ function AdminCategoriesPage() {
                   <span className="material-symbols-outlined text-2xl">{category.icon}</span>
                 </div>
                 <div className="flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                  <button className="rounded p-1 text-slate-500 transition-colors hover:bg-blue-50 hover:text-[#137fec]">
+                  <Link
+                    className="rounded p-1 text-slate-500 transition-colors hover:bg-blue-50 hover:text-[#137fec]"
+                    to="/admin/categories/edit"
+                  >
                     <span className="material-symbols-outlined text-sm">edit</span>
-                  </button>
+                  </Link>
                   <button className="rounded p-1 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-500">
                     <span className="material-symbols-outlined text-sm">delete</span>
                   </button>
