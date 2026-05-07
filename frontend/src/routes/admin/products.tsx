@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/admin/products')({
   head: () => ({
@@ -55,6 +55,12 @@ const products = [
 ] as const
 
 function AdminProductsPage() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+
+  if (pathname.startsWith('/admin/products/')) {
+    return <Outlet />
+  }
+
   return (
     <div
       className="min-h-screen bg-[#f6f7f8] text-[#0f172a]"
