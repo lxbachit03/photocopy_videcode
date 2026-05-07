@@ -1,32 +1,59 @@
 import { useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { buildMeta } from '../lib/seo'
+import {
+  buildMeta,
+  buildOrganizationSchema,
+  buildServiceSchema,
+  buildWebsiteSchema,
+  businessInfo,
+} from '../lib/seo'
 
 export const Route = createFileRoute('/')({
   head: () =>
     buildMeta({
-      title: 'Photocopy Hoàng Dung',
+      title: 'Photocopy tài liệu, in màu, menu, bao thư và decal tem nhãn toàn quốc',
       description:
-        'Photocopy Hoàng Dung nhận photocopy tài liệu, in name card, tờ rơi, menu, catalogue, decal tem nhãn và gia công sau in với hỗ trợ báo giá nhanh, giao hàng toàn quốc.',
+        'Photocopy Hoàng Dung nhận photocopy tài liệu, in màu, in menu/thực đơn, bao thư, danh thiếp và decal tem nhãn. Hỗ trợ báo giá nhanh, nhận file online và giao hàng toàn quốc.',
       path: '/',
+      keywords: [
+        'photocopy tài liệu',
+        'in màu',
+        'in menu',
+        'in thực đơn',
+        'in bao thư',
+        'in decal tem nhãn',
+        'in danh thiếp',
+        'in ấn toàn quốc',
+      ],
+      structuredData: [
+        buildOrganizationSchema(),
+        buildWebsiteSchema(),
+        buildServiceSchema({
+          name: 'Dịch vụ photocopy và in ấn theo yêu cầu',
+          description:
+            'Nhận photocopy tài liệu, in màu, menu/thực đơn, bao thư, danh thiếp và decal tem nhãn với hỗ trợ báo giá nhanh toàn quốc.',
+          path: '/',
+          serviceType: 'Photocopy tài liệu và in ấn theo yêu cầu',
+        }),
+      ],
     }),
   component: HomePage,
 })
 
 const categoryLinks = [
+  'Photocopy tài liệu',
+  'In màu',
   'Menu/Thực đơn',
   'Bao thư',
-  'Thiệp mời',
-  'Nhãn dán',
-  'Giấy khen',
-  'Catalogue',
+  'Danh thiếp',
+  'Decal/Tem nhãn',
 ]
 
 const navLinks = [
-  'Trang chủ',
-  'Sản phẩm',
-  'Bảng giá',
-  'Liên hệ',
+  { label: 'Trang chủ', href: '#' },
+  { label: 'Sản phẩm', href: '#products' },
+  { label: 'Dịch vụ', href: '#service-overview' },
+  { label: 'Liên hệ', href: '#contact' },
 ]
 
 const megaTabs = [
@@ -34,95 +61,71 @@ const megaTabs = [
     id: 'van-phong',
     label: 'VĂN PHÒNG',
     accent: 'text-[#4e937a]',
-    heroTitle: 'Menu/Thực đơn',
-    heroDescription: 'Mẫu menu chỉn chu, dễ đọc, phù hợp quán ăn, cafe và nhà hàng.',
-    heroPrice: 'Từ 18.000đ / bộ',
+    heroTitle: 'Photocopy tài liệu',
+    heroDescription: 'Nhận in, photocopy tài liệu, giáo trình, hồ sơ và biểu mẫu với số lượng linh hoạt.',
+    heroPrice: 'Báo giá nhanh theo file và số lượng',
     heroImage:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCh-897rP3zIMB3bhJJHNsmbc7-fwRDBmtw-4aAPP4j7kjGv8xyQeP04RpDEoBY16CU6yHecikOSG8ltHAEd54dtDvlOHN2Ss2d1omoB8QE_60MT9a1F-OCKJmyZ6ZkVd0NnxTlFW1iB2TkLL3jcOh-YCyrC3vYHKIe3tLXABRxPEXrhXx-j66dhFj9b3CXArzzv1Ea9sq9BL88TifKGJujvtrEo7j7eSTfQs8Jwr5i2PRNOLhOuyXEBvonSrHczcYIpPdBGENpvxrv',
+    columns: [
+      {
+        title: 'Photocopy tài liệu',
+        items: ['Hồ sơ thầu', 'Giáo trình', 'Biểu mẫu văn phòng', 'Tài liệu họp'],
+      },
+      {
+        title: 'In màu',
+        items: ['Tờ rơi', 'Hồ sơ giới thiệu', 'Poster mini', 'Tài liệu trình bày'],
+      },
+      {
+        title: 'Bao thư',
+        items: ['Bao thư A6', 'Bao thư A5', 'Bao thư A4', 'Bao thư cửa sổ'],
+      },
+    ],
+  },
+  {
+    id: 'nha-hang',
+    label: 'NHÀ HÀNG',
+    accent: 'text-[#ff6b4a]',
+    heroTitle: 'Menu/Thực đơn',
+    heroDescription: 'In menu cho quán ăn, cafe và nhà hàng với chất liệu dễ lau chùi, trình bày rõ ràng.',
+    heroPrice: 'Tối ưu theo quy cách và số lượng',
+    heroImage:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDP4lOxrHqg8jYaikiivojMfDiwkx359sPK9eKhyEsiFbW4QFOllbZEsWM1qmZR5kT8Gz1YyoacAMcW5tXCpYH1ieB8V1_Wa-wKHZEPLgTIGHaoCYkzou-UxAvLRPLr-7rlxD96yLK1viEmhorVMtNblrJiAlMVIjevVv2Y5oBdRfR3yYEbuvXodBhWgzqfT0T-O03-hpZMq9o6P9-Bom-Ec9NAg9f4OcGlMCO4WSJjIBHWcqMqNHAyu-X0Vp_xPzXK4gzb5A2H6Qp-',
     columns: [
       {
         title: 'Menu/Thực đơn',
         items: ['Menu nhựa', 'Menu bìa cứng', 'Menu gấp 3', 'Menu để bàn'],
       },
       {
-        title: 'Bao thư',
-        items: ['Bao thư A6', 'Bao thư A5', 'Bao thư A4', 'Bao thư cửa sổ'],
+        title: 'Decal/Tem nhãn',
+        items: ['Tem dán ly', 'Sticker hộp', 'Tem logo', 'Tem sản phẩm'],
       },
       {
-        title: 'Giấy khen',
-        items: ['Giấy khen trường học', 'Giấy chứng nhận', 'Bằng vinh danh'],
+        title: 'In màu',
+        items: ['Poster bàn', 'Tờ rơi khai trương', 'Voucher', 'Thẻ tích điểm'],
       },
     ],
   },
   {
-    id: 'su-kien',
-    label: 'SỰ KIỆN',
-    accent: 'text-[#ff6b4a]',
-    heroTitle: 'Thiệp mời',
-    heroDescription: 'Thiệp mời cho khai trương, sinh nhật, hội nghị và đám cưới.',
-    heroPrice: 'Từ 12.000đ / bộ',
-    heroImage:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDP4lOxrHqg8jYaikiivojMfDiwkx359sPK9eKhyEsiFbW4QFOllbZEsWM1qmZR5kT8Gz1YyoacAMcW5tXCpYH1ieB8V1_Wa-wKHZEPLgTIGHaoCYkzou-UxAvLRPLr-7rlxD96yLK1viEmhorVMtNblrJiAlMVIjevVv2Y5oBdRfR3yYEbuvXodBhWgzqfT0T-O03-hpZMq9o6P9-Bom-Ec9NAg9f4OcGlMCO4WSJjIBHWcqMqNHAyu-X0Vp_xPzXK4gzb5A2H6Qp-',
-    columns: [
-      {
-        title: 'Thiệp mời',
-        items: ['Thiệp cưới', 'Thiệp sự kiện', 'Thiệp khai trương', 'Thiệp VIP ép kim'],
-      },
-      {
-        title: 'Menu/Thực đơn',
-        items: ['Menu tiệc cưới', 'Menu bàn tiệc', 'Menu mini để bàn'],
-      },
-      {
-        title: 'Giấy khen',
-        items: ['Chứng nhận sự kiện', 'Bảng vinh danh', 'Giấy cảm ơn'],
-      },
-    ],
-  },
-  {
-    id: 'bao-bi',
-    label: 'BAO BÌ',
+    id: 'thuong-hieu',
+    label: 'THƯƠNG HIỆU',
     accent: 'text-[#5a7be7]',
-    heroTitle: 'Nhãn dán',
-    heroDescription: 'Tem nhãn cho hộp, chai lọ, sản phẩm thủ công và ngành thực phẩm.',
-    heroPrice: 'Từ 85đ / tem',
+    heroTitle: 'Danh thiếp và bao thư',
+    heroDescription: 'Bộ ấn phẩm giao tiếp chuyên nghiệp cho doanh nghiệp, cửa hàng và đội ngũ bán hàng.',
+    heroPrice: 'Hỗ trợ chỉnh file, báo giá trong ngày',
     heroImage:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuD1WMMQrRb8nLhbq6qNcvhWRbvHMbCv6yFe-Szh8wvKKRS48a-M3z7lhyC3dS5hEYpuh1p9nF1dJiYxLS-ui0rf9HfaqHY2IkEbjjGa6kO4a82aTPBdNUPCaGohTMtjqRo0Qwum7eIF7a8wRM6OnQV4tBANjcMc5lYaX_-7vyd7Sihg4Tl2rSXg9M-nZPWQ54yxh-b4r_fmkvLmNeP9zVFc9XuiioAv0VLzun7mmBhvpS6cR_AVwc2zPiXOEPg_ipKhg4LehhDgHsth',
     columns: [
       {
-        title: 'Nhãn dán',
-        items: ['Decal giấy', 'Decal nhựa', 'Tem trong suốt', 'Tem bạc'],
-      },
-      {
-        title: 'Catalogue',
-        items: ['Catalogue khâu kim', 'Catalogue dán gáy', 'Brochure giới thiệu'],
+        title: 'Danh thiếp',
+        items: ['Name card tiêu chuẩn', 'Danh thiếp cán mờ', 'Danh thiếp ép kim', 'Danh thiếp bo góc'],
       },
       {
         title: 'Bao thư',
-        items: ['Bao thư thương hiệu', 'Bao thư kraft', 'Bao thư in logo'],
-      },
-    ],
-  },
-  {
-    id: 'tai-lieu',
-    label: 'TÀI LIỆU',
-    accent: 'text-[#a25fd0]',
-    heroTitle: 'Catalogue',
-    heroDescription: 'Tài liệu giới thiệu sản phẩm, hồ sơ năng lực và ấn phẩm bán hàng.',
-    heroPrice: 'Từ 25.000đ / cuốn',
-    heroImage:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBk1lcN5F8PPQn-zCRX-YQuzbtNhxRk_3eNiE6I4F4g8MpbMf3qRLD_LCDbJiNcIMEigBxAdXrPkYP-aQeHW5BPO7-FFjtWpIco-NNaI59dibFO-_ziTZWNh7rsoWoabuV619WF0sZkqcD8KX7wBqxxej0zwCTBjFA218mdLF04hKXq1TvGZoVwxVNbwsvUCcpckpppTtZULhK_yqGR6UalK_OEDdPrSiOQoOVRNrIh-xPLL0mDsZCDSvGp2KSetVF-qtiwcetQdo6d',
-    columns: [
-      {
-        title: 'Catalogue',
-        items: ['Catalogue tiêu chuẩn', 'Catalogue cao cấp', 'Hồ sơ năng lực', 'Profile công ty'],
+        items: ['Bao thư in logo', 'Bao thư kraft', 'Bao thư công ty', 'Bao thư thư mời'],
       },
       {
-        title: 'Giấy khen',
-        items: ['Bằng khen nội bộ', 'Chứng nhận đào tạo', 'Giấy xác nhận'],
-      },
-      {
-        title: 'Menu/Thực đơn',
-        items: ['Menu file rời', 'Menu đóng gáy xoắn', 'Menu cán mờ'],
+        title: 'Decal/Tem nhãn',
+        items: ['Decal giấy', 'Decal nhựa', 'Tem trong suốt', 'Tem bạc'],
       },
     ],
   },
@@ -130,51 +133,77 @@ const megaTabs = [
     id: 'in-nhanh',
     label: 'IN NHANH',
     accent: 'text-[#111827]',
-    heroTitle: 'Dịch vụ lấy ngay',
-    heroDescription: 'Nhận file, tư vấn quy cách và in nhanh trong ngày với số lượng linh hoạt.',
-    heroPrice: 'Hỗ trợ báo giá trong 15 phút',
+    heroTitle: 'Nhận file online',
+    heroDescription: 'Tư vấn quy cách, nhận file và chốt đơn nhanh cho các nhu cầu in gấp, lấy nhanh.',
+    heroPrice: 'Ưu tiên đơn cần báo giá gấp',
     heroImage:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDnhrQHvWs9s84jZoRT3mZAGTxRFBT5iN9x_Pr4SiaXEYML489hU4eaf5vkb4Fd-ajOEhKP3HnP-uShYgo6m2yFBZN0jFEMWDA-XsJoyJbYz-mHPuhjEJBl2A6s_zoX2Hs0EcNOUR8pnHV6NMNYZVNECZ1sI8ErBTbf8is4tw5e0nxBXmAavfl5dcF5RL6BkPLQZjckteoGsV6R5MWPZrXj3t7Sx2Wh7emkD1LTYx6UTgqVrSwqCbi94NpQMi7jh4MhoHeLRR3_wpCA',
     columns: [
       {
+        title: 'In màu',
+        items: ['Tài liệu lấy ngay', 'Bảng giá mini', 'Tờ rơi sự kiện', 'Poster nhanh'],
+      },
+      {
         title: 'Menu/Thực đơn',
-        items: ['Menu lấy ngay', 'Menu quán cafe', 'Menu ép plastic'],
+        items: ['Menu gấp', 'Menu ép plastic', 'Menu để bàn', 'Menu cán mờ'],
       },
       {
-        title: 'Thiệp mời',
-        items: ['Thiệp sinh nhật gấp', 'Thiệp hội nghị', 'Thiệp số lượng ít'],
-      },
-      {
-        title: 'Nhãn dán',
-        items: ['Tem logo lấy nhanh', 'Sticker cắt lẻ', 'Tem dán hộp'],
+        title: 'Photocopy tài liệu',
+        items: ['Tài liệu hội thảo', 'Tập hồ sơ', 'Đề thi', 'Bộ biểu mẫu'],
       },
     ],
   },
 ]
 
-const filterTags = ['Tất cả sản phẩm', 'In màu', 'Menu', 'Bao thư']
+const filterTags = [
+  'Tất cả dịch vụ',
+  'Photocopy tài liệu',
+  'In màu',
+  'Menu/Thực đơn',
+  'Bao thư',
+]
 
 const products = [
   {
-    title: 'In màu',
-    description: 'Dịch vụ in màu cho tờ rơi, tài liệu giới thiệu và ấn phẩm cần màu sắc rõ nét, trình bày sạch và lấy nhanh.',
-    badges: ['Lấy nhanh', 'Màu sắc rõ nét'],
+    title: 'Photocopy tài liệu',
+    description:
+      'Photocopy hồ sơ, giáo trình, tài liệu họp và chứng từ với số lượng linh hoạt, canh lề sạch và dễ kiểm tra trước khi in.',
+    badges: ['Nhận file online', 'Số lượng linh hoạt'],
     tag: 'Phổ biến',
+    image: '/images/product-images/in-mau/sadec2.jpg',
+    primaryHref: 'mailto:photohoangdung1974@gmail.com?subject=Bao%20gia%20photocopy%20tai%20lieu',
+    primaryLabel: 'Nhận báo giá photocopy',
+  },
+  {
+    title: 'In màu',
+    description:
+      'In màu cho tờ rơi, hồ sơ giới thiệu, tài liệu bán hàng và ấn phẩm cần màu sắc rõ nét, đồng đều, dễ trình bày.',
+    badges: ['Màu sắc rõ nét', 'Tư vấn quy cách'],
+    tag: 'Lấy nhanh',
     image: '/images/product-images/in-mau/sadec1.jpg',
+    primaryHref: 'https://zalo.me/0983959195',
+    primaryLabel: 'Tư vấn in màu qua Zalo',
   },
   {
     title: 'Menu/Thực đơn',
-    description: 'Menu cho quán ăn, cafe và nhà hàng với bố cục dễ đọc, hình ảnh nổi bật và nhiều lựa chọn hoàn thiện bề mặt.',
-    badges: ['Quán ăn', 'Dễ đọc'],
+    description:
+      'In menu quán ăn, cafe và nhà hàng với nhiều lựa chọn cán màng, ép plastic và chất liệu phù hợp tần suất sử dụng.',
+    badges: ['Quán ăn', 'Dễ lau chùi'],
     tag: 'Nổi bật',
     image: '/images/product-images/menu/yagami1.jpg',
+    primaryHref: 'mailto:photohoangdung1974@gmail.com?subject=Bao%20gia%20in%20menu',
+    primaryLabel: 'Nhận báo giá in menu',
   },
   {
-    title: 'Bao thư',
-    description: 'Bao thư in logo và thông tin thương hiệu cho nhu cầu gửi hồ sơ, chứng từ hoặc bộ nhận diện văn phòng chuyên nghiệp.',
-    badges: ['In logo', 'Nhiều kích thước'],
-    tag: 'Doanh nghiệp',
+    title: 'Danh thiếp',
+    description:
+      'Dịch vụ in danh thiếp/name card cho doanh nghiệp và cá nhân với các lựa chọn giấy, cán mờ, bo góc và ép kim.',
+    badges: ['Chuyên nghiệp', 'Có trang chi tiết'],
+    tag: 'Chi tiết',
     image: '/images/product-images/thiep/1.jpg',
+    primaryHref: '/san-pham/danh-thiep',
+    primaryLabel: 'Xem dịch vụ in danh thiếp',
+    internalHref: true,
   },
 ]
 
@@ -196,13 +225,13 @@ function HomePage() {
               />
             </div>
             <nav className="hidden items-center gap-8 lg:flex">
-              {navLinks.map((item) => (
+              {navLinks.map((item, index) => (
                 <a
-                  className={`text-sm transition-colors hover:text-[#0f5fcc] ${item === 'Sản phẩm' ? 'border-b-2 border-[#0f5fcc] pb-1 font-bold text-[#0f5fcc]' : 'font-medium'}`}
-                  href={item === 'Liên hệ' ? '#contact' : '#'}
-                  key={item}
+                  className={`text-sm transition-colors hover:text-[#0f5fcc] ${index === 0 ? 'border-b-2 border-[#0f5fcc] pb-1 font-bold text-[#0f5fcc]' : 'font-medium'}`}
+                  href={item.href}
+                  key={item.label}
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
             </nav>
@@ -214,10 +243,10 @@ function HomePage() {
                   <span className="material-symbols-outlined text-[20px]">search</span>
                 </div>
                 <input
-                  aria-label="Tìm sản phẩm in ấn"
+                  aria-label="Tìm dịch vụ in ấn"
                   className="form-input w-full border-none bg-transparent text-sm text-text-main placeholder:text-text-muted focus:ring-0"
                   defaultValue=""
-                  placeholder="Tìm sản phẩm in ấn..."
+                  placeholder="Tìm dịch vụ in ấn..."
                 />
               </div>
             </label>
@@ -230,7 +259,7 @@ function HomePage() {
             <a
               aria-label="Chat Zalo với Photocopy Hoàng Dung"
               className="flex size-10 items-center justify-center rounded-full border border-[var(--card-border)] bg-white text-text-main"
-              href="https://zalo.me/0983959195"
+              href={businessInfo.zaloUrl}
               rel="noreferrer"
               target="_blank"
             >
@@ -263,11 +292,11 @@ function HomePage() {
                       : 'text-text-main hover:text-[#0f5fcc]'
                   }`}
                   key={tab.id}
-                  onMouseEnter={() => {
+                  onFocus={() => {
                     setActiveMegaTab(tab.id)
                     setIsMegaMenuOpen(true)
                   }}
-                  onFocus={() => {
+                  onMouseEnter={() => {
                     setActiveMegaTab(tab.id)
                     setIsMegaMenuOpen(true)
                   }}
@@ -317,10 +346,7 @@ function HomePage() {
                         <ul className="space-y-3 text-[13px] leading-tight text-[#4b5563] xl:text-[14px]">
                           {column.items.map((item) => (
                             <li key={item}>
-                              <a
-                                className="transition-colors hover:text-[#0f5fcc]"
-                                href="#products"
-                              >
+                              <a className="transition-colors hover:text-[#0f5fcc]" href="#products">
                                 {item}
                               </a>
                             </li>
@@ -340,7 +366,7 @@ function HomePage() {
         <aside className="w-full shrink-0 flex-col gap-6 lg:flex lg:w-72">
           <div className="rounded-2xl border border-white/50 bg-sidebar-bg p-6 shadow-sm">
             <div className="mb-6 flex flex-col">
-              <h2 className="text-xl font-extrabold text-text-main">Danh Mục Sản Phẩm</h2>
+              <h2 className="text-xl font-extrabold text-text-main">Nhóm dịch vụ chính</h2>
               <div className="mt-2 h-1 w-10 rounded-full bg-primary"></div>
             </div>
             <div className="flex flex-col gap-1.5">
@@ -348,16 +374,16 @@ function HomePage() {
                 <a className={index === 0 ? 'sidebar-active' : 'sidebar-item'} href="#products" key={item}>
                   <span className="material-symbols-outlined text-[20px] text-text-muted">
                     {index === 0
-                      ? 'credit_card'
+                      ? 'description'
                       : index === 1
-                        ? 'description'
+                        ? 'palette'
                         : index === 2
-                          ? 'inventory_2'
+                          ? 'restaurant_menu'
                           : index === 3
-                            ? 'label'
+                            ? 'mail'
                             : index === 4
-                              ? 'shopping_bag'
-                              : 'menu_book'}
+                              ? 'credit_card'
+                              : 'label'}
                   </span>
                   <p className="text-sm font-medium">{item}</p>
                 </a>
@@ -365,23 +391,27 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-white/20 bg-promo-tag p-6 text-text-main shadow-sm">
+          <div
+            className="group relative overflow-hidden rounded-2xl border border-white/20 bg-promo-tag p-6 text-text-main shadow-sm"
+            id="service-overview"
+          >
             <div className="relative z-10">
-              <h2 className="mb-2 text-lg font-bold">Ưu đãi hôm nay</h2>
+              <h2 className="mb-2 text-lg font-bold">Nhận file và báo giá nhanh</h2>
               <p className="mb-4 text-sm text-text-main/80">
-                Giảm ngay 15% cho khách hàng mới đặt in lần đầu và hỗ trợ tư vấn nhanh qua Zalo.
+                Gửi file qua email hoặc Zalo để được tư vấn quy cách, số lượng và thời gian giao hàng
+                phù hợp trên toàn quốc.
               </p>
               <a
                 className="inline-flex rounded-lg bg-white px-4 py-2 text-xs font-bold text-text-main transition-shadow hover:shadow-md"
-                href="https://zalo.me/0983959195"
+                href={businessInfo.zaloUrl}
                 rel="noreferrer"
                 target="_blank"
               >
-                Khám phá ngay
+                Chat Zalo để nhận báo giá
               </a>
             </div>
             <div className="absolute -bottom-4 -right-4 opacity-20 transition-transform group-hover:scale-110">
-              <span className="material-symbols-outlined text-[100px]">auto_awesome</span>
+              <span className="material-symbols-outlined text-[100px]">local_shipping</span>
             </div>
           </div>
         </aside>
@@ -392,29 +422,62 @@ function HomePage() {
               Trang chủ
             </a>
             <span className="material-symbols-outlined text-[16px] text-text-muted">chevron_right</span>
-            <a className="text-sm font-medium text-text-muted hover:text-[#0f5fcc]" href="#">
-              Sản phẩm
-            </a>
-            <span className="material-symbols-outlined text-[16px] text-text-muted">chevron_right</span>
-            <span className="text-sm font-bold text-text-main">Sản phẩm nổi bật</span>
+            <span className="text-sm font-bold text-text-main">Dịch vụ in ấn</span>
           </div>
 
-          <div className="mb-8 flex flex-col justify-between px-2 md:flex-row md:items-end">
-            <div>
-              <h1 className="text-3xl font-extrabold leading-tight text-text-main">
-                Ấn phẩm nổi bật
-              </h1>
-              <p className="mt-2 max-w-2xl text-text-muted">
-                Chọn nhanh các mẫu in màu, menu và bao thư đang được khách hàng đặt nhiều để tham
-                khảo chất liệu, phong cách trình bày và nhu cầu sử dụng thực tế.
-              </p>
+          <div className="mb-8 rounded-[28px] border border-[var(--card-border)] bg-white px-6 py-8 shadow-sm md:px-8">
+            <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#0f5fcc]">
+              Photocopy Hoàng Dung
+            </p>
+            <h1 className="mt-3 text-3xl font-extrabold leading-tight text-text-main md:text-4xl">
+              Photocopy tài liệu, in màu và in ấn theo yêu cầu giao toàn quốc
+            </h1>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-text-muted">
+              Chúng tôi nhận photocopy tài liệu, in màu, in menu/thực đơn, bao thư, danh thiếp và
+              decal tem nhãn cho nhu cầu cửa hàng, doanh nghiệp và cá nhân. Khách hàng có thể gửi
+              file online để nhận báo giá nhanh, chốt quy cách rõ ràng và sắp xếp giao hàng toàn quốc.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a
+                className="flex h-12 items-center justify-center rounded-lg bg-[#0f5fcc] px-5 text-sm font-extrabold text-white transition-all hover:bg-[#0c4faa]"
+                href="mailto:photohoangdung1974@gmail.com?subject=Yeu%20cau%20bao%20gia%20in%20an"
+              >
+                Nhận báo giá in ấn
+              </a>
+              <Link
+                className="flex h-12 items-center justify-center rounded-lg border-2 border-[#0f5fcc]/25 px-5 text-sm font-bold text-text-main transition-colors hover:bg-[#0f5fcc]/8"
+                to="/san-pham/danh-thiep"
+              >
+                Xem dịch vụ in danh thiếp
+              </Link>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+              <div className="rounded-2xl bg-sidebar-bg p-4">
+                <h2 className="text-sm font-extrabold uppercase tracking-wide text-text-main">Liên hệ nhanh</h2>
+                <p className="mt-2 text-sm text-text-muted">
+                  Điện thoại {businessInfo.displayPhone} và email {businessInfo.email}.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-sidebar-bg p-4">
+                <h2 className="text-sm font-extrabold uppercase tracking-wide text-text-main">Phạm vi phục vụ</h2>
+                <p className="mt-2 text-sm text-text-muted">
+                  Nhận file từ xa, xác nhận quy cách và giao hàng {businessInfo.serviceArea.toLowerCase()}.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-sidebar-bg p-4">
+                <h2 className="text-sm font-extrabold uppercase tracking-wide text-text-main">Thời gian hỗ trợ</h2>
+                <p className="mt-2 text-sm text-text-muted">
+                  Tư vấn và phản hồi báo giá trong khung giờ {businessInfo.openingHours}.
+                </p>
+              </div>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-3 px-2 pb-6">
             {filterTags.map((item, index) => (
               <button
-                aria-label={index === 0 ? 'Lọc tất cả sản phẩm' : `Lọc theo ${item}`}
+                aria-label={index === 0 ? 'Lọc tất cả dịch vụ' : `Lọc theo ${item}`}
                 className={`flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg px-4 ${
                   index === 0
                     ? 'bg-[#0f5fcc] px-6 font-bold text-white shadow-sm transition-all hover:bg-[#0c4faa]'
@@ -431,7 +494,7 @@ function HomePage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 px-2 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 px-2 md:grid-cols-2 xl:grid-cols-4">
             {products.map((product) => (
               <div className="product-card overflow-hidden rounded-xl" key={product.title}>
                 <div className="relative aspect-[4/3] bg-gray-100">
@@ -440,17 +503,15 @@ function HomePage() {
                     className="h-full w-full object-cover"
                     src={product.image}
                   />
-                  {product.tag ? (
-                    <div className="absolute right-3 top-3">
-                      <span className="rounded-lg bg-promo-tag px-2.5 py-1.5 text-[10px] font-bold uppercase text-[#3a2b16] shadow-sm">
-                        {product.tag}
-                      </span>
-                    </div>
-                  ) : null}
+                  <div className="absolute right-3 top-3">
+                    <span className="rounded-lg bg-promo-tag px-2.5 py-1.5 text-[10px] font-bold uppercase text-[#3a2b16] shadow-sm">
+                      {product.tag}
+                    </span>
+                  </div>
                 </div>
                 <div className="flex flex-col gap-3 p-5">
                   <h2 className="text-lg font-bold text-text-main">{product.title}</h2>
-                  <p className="line-clamp-2 text-sm text-text-muted">{product.description}</p>
+                  <p className="line-clamp-3 text-sm text-text-muted">{product.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {product.badges.map((badge) => (
                       <span
@@ -461,73 +522,51 @@ function HomePage() {
                       </span>
                     ))}
                   </div>
-                  <div className="mt-4 flex flex-col gap-2">
-                    <a
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0f5fcc] text-sm font-extrabold text-white transition-all hover:bg-[#0c4faa]"
-                      href="https://zalo.me/0983959195"
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">chat</span>
-                      Tư vấn qua Zalo
-                    </a>
-                    <Link
-                      className="flex h-11 w-full items-center justify-center rounded-lg border-2 border-[#0f5fcc]/30 text-sm font-bold text-text-main transition-colors hover:bg-[#0f5fcc]/8"
-                      to="/san-pham/danh-thiep"
-                    >
-                      Xem chi tiết
-                    </Link>
+                  <div className="mt-4">
+                    {product.internalHref ? (
+                      <Link
+                        className="flex h-11 w-full items-center justify-center rounded-lg bg-[#0f5fcc] text-sm font-extrabold text-white transition-all hover:bg-[#0c4faa]"
+                        to="/san-pham/danh-thiep"
+                      >
+                        {product.primaryLabel}
+                      </Link>
+                    ) : (
+                      <a
+                        className="flex h-11 w-full items-center justify-center rounded-lg bg-[#0f5fcc] text-sm font-extrabold text-white transition-all hover:bg-[#0c4faa]"
+                        href={product.primaryHref}
+                        rel={product.primaryHref.startsWith('http') ? 'noreferrer' : undefined}
+                        target={product.primaryHref.startsWith('http') ? '_blank' : undefined}
+                      >
+                        {product.primaryLabel}
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 flex items-center justify-center gap-2 px-2 py-6">
-            <button
-              aria-label="Trang trước"
-              className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary"
-              type="button"
-            >
-              <span className="material-symbols-outlined text-[20px]">chevron_left</span>
-            </button>
-            <button
-              aria-label="Trang 1"
-              className="flex size-10 items-center justify-center rounded-lg bg-[#0f5fcc] font-extrabold text-white shadow-sm"
-              type="button"
-            >
-              1
-            </button>
-            <button
-              aria-label="Trang 2"
-              className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary"
-              type="button"
-            >
-              2
-            </button>
-            <button
-              aria-label="Trang 3"
-              className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary"
-              type="button"
-            >
-              3
-            </button>
-            <span className="px-2">...</span>
-            <button
-              aria-label="Trang 12"
-              className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary"
-              type="button"
-            >
-              12
-            </button>
-            <button
-              aria-label="Trang sau"
-              className="flex size-10 items-center justify-center rounded-lg border border-[var(--card-border)] bg-white transition-colors hover:border-primary"
-              type="button"
-            >
-              <span className="material-symbols-outlined text-[20px]">chevron_right</span>
-            </button>
-          </div>
+          <section className="mt-12 grid gap-6 rounded-[28px] border border-[var(--card-border)] bg-white px-6 py-8 shadow-sm md:grid-cols-2">
+            <div>
+              <h2 className="text-2xl font-extrabold text-text-main">Dịch vụ phù hợp cho nhu cầu đặt hàng thực tế</h2>
+              <p className="mt-3 text-sm leading-7 text-text-muted">
+                Website hiện tập trung vào các nhóm nhu cầu có khả năng chốt đơn cao: photocopy tài
+                liệu, in màu, menu/thực đơn, bao thư, danh thiếp và decal tem nhãn. Mỗi hạng mục đều
+                có thể tư vấn theo file sẵn có, số lượng, giấy in và hình thức giao hàng.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-extrabold text-text-main">Liên kết nội bộ rõ ràng cho trang dịch vụ chi tiết</h2>
+              <p className="mt-3 text-sm leading-7 text-text-muted">
+                Nếu bạn cần in name card chuyên nghiệp, trang{' '}
+                <Link className="font-bold text-[#0f5fcc] hover:underline" to="/san-pham/danh-thiep">
+                  dịch vụ in danh thiếp
+                </Link>{' '}
+                cung cấp thông tin chi tiết hơn về chất liệu giấy, quy cách, gia công và quy trình đặt
+                hàng.
+              </p>
+            </div>
+          </section>
         </div>
       </main>
 
@@ -546,68 +585,68 @@ function HomePage() {
               />
             </div>
             <p className="text-sm leading-relaxed text-text-muted">
-              Dịch vụ in ấn cho nhu cầu thực tế: danh thiếp, tờ rơi, catalogue, decal tem nhãn và
-              nhiều hạng mục khác, hỗ trợ tư vấn nhanh trên toàn quốc.
+              Dịch vụ photocopy và in ấn theo yêu cầu cho tài liệu văn phòng, ấn phẩm bán hàng và bộ
+              nhận diện in cơ bản, hỗ trợ báo giá nhanh trên toàn quốc.
             </p>
           </div>
 
           <div>
-            <h3 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
-              Sản phẩm chính
-            </h3>
+            <h2 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
+              Dịch vụ chính
+            </h2>
             <ul className="flex flex-col gap-3 text-sm text-text-muted">
+              <li><span>Photocopy tài liệu</span></li>
+              <li><span>In màu tài liệu</span></li>
               <li><span>In menu/thực đơn</span></li>
               <li><span>In bao thư</span></li>
-              <li><span>In thiệp mời</span></li>
-              <li><span>In nhãn dán</span></li>
-              <li><span>In giấy khen</span></li>
-              <li><span>In catalogue</span></li>
+              <li><span>In decal/tem nhãn</span></li>
+              <li><Link className="hover:text-[#0f5fcc]" to="/san-pham/danh-thiep">In danh thiếp</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
-              Khách hàng
-            </h3>
+            <h2 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
+              Quy trình hỗ trợ
+            </h2>
             <ul className="flex flex-col gap-3 text-sm text-text-muted">
-              <li><span>Chính sách vận chuyển</span></li>
-              <li><span>Hướng dẫn file thiết kế</span></li>
-              <li><span>Thanh toán linh hoạt</span></li>
-              <li><span>Giải đáp thắc mắc</span></li>
+              <li><span>Nhận file và kiểm tra nội dung in</span></li>
+              <li><span>Tư vấn quy cách phù hợp ngân sách</span></li>
+              <li><span>Báo giá nhanh theo số lượng</span></li>
+              <li><span>Giao hàng toàn quốc</span></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
+            <h2 className="mb-6 text-sm font-extrabold uppercase tracking-widest text-text-main">
               Liên hệ ngay
-            </h3>
+            </h2>
             <ul className="flex flex-col gap-4 text-sm text-text-muted">
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-[20px] text-[#0f5fcc]">local_shipping</span>
-                <span>Nhận in và giao hàng toàn quốc</span>
+                <span>Nhận in và giao hàng {businessInfo.serviceArea.toLowerCase()}</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[20px] text-[#0f5fcc]">call</span>
-                <span className="font-bold text-text-main">0983 959 195</span>
+                <span className="font-bold text-text-main">{businessInfo.displayPhone}</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[20px] text-[#0f5fcc]">mail</span>
-                <span>photohoangdung1974@gmail.com</span>
+                <span>{businessInfo.email}</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[20px] text-[#0f5fcc]">schedule</span>
-                <span>7:00 - 18:00</span>
+                <span>{businessInfo.openingHours}</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mx-auto mt-16 flex max-w-[1440px] flex-col items-center justify-between gap-4 border-t border-[var(--card-border)] pt-8 text-xs text-text-muted md:flex-row">
-          <p>© 2024 Photocopy Hoàng Dung. Thiết kế giao diện catalog cho dịch vụ in ấn.</p>
+          <p>© 2026 Photocopy Hoàng Dung. Dịch vụ photocopy và in ấn theo yêu cầu.</p>
           <div className="flex gap-6">
-            <a className="hover:text-[#0f5fcc]" href="https://zalo.me/0983959195">Zalo</a>
-            <a className="hover:text-[#0f5fcc]" href="tel:0983959195">Điện thoại</a>
-            <a className="hover:text-[#0f5fcc]" href="mailto:photohoangdung1974@gmail.com">Email</a>
+            <a className="hover:text-[#0f5fcc]" href={businessInfo.zaloUrl}>Zalo</a>
+            <a className="hover:text-[#0f5fcc]" href={`tel:${businessInfo.phone}`}>Điện thoại</a>
+            <a className="hover:text-[#0f5fcc]" href={`mailto:${businessInfo.email}`}>Email</a>
           </div>
         </div>
       </footer>

@@ -21,17 +21,17 @@ yarn preview
 ## SEO Baseline
 
 - Route-level metadata lives in `src/lib/seo.ts`
-- The homepage is the main indexable page
+- The homepage and `/san-pham/danh-thiep` are the current indexable pages
 - `robots.txt` is served from `src/routes/robots[.]txt.ts`
 - `sitemap.xml` is served from `src/routes/sitemap[.]xml.ts`
-- The social preview image is `public/og-default.svg`
+- Production canonical URLs are derived from `VITE_SITE_URL`
 
 ## Production Setup
 
-Thiết lập domain thật trước khi deploy:
+Thiết lập domain thật trước khi deploy production. Đây là biến bắt buộc cho canonical URL, Open Graph URL và sitemap:
 
 ```bash
 VITE_SITE_URL=https://your-domain.example
 ```
 
-Nếu chưa cấu hình `VITE_SITE_URL`, ứng dụng sẽ dùng `https://example.com` làm giá trị mặc định cho canonical và sitemap. Giá trị này chỉ phù hợp cho local development.
+Nếu chưa cấu hình `VITE_SITE_URL`, ứng dụng sẽ dùng `https://example.com` làm giá trị mặc định. Fallback này chỉ dành cho local development và không được dùng khi deploy production.

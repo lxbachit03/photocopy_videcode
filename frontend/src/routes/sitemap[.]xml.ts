@@ -3,6 +3,7 @@ import { toAbsoluteUrl } from '../lib/seo'
 
 const pages = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/san-pham/danh-thiep', changefreq: 'weekly', priority: '0.8' },
 ]
 
 export const Route = createFileRoute('/sitemap.xml')({

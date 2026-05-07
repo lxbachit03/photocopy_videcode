@@ -5,9 +5,12 @@ export const Route = createFileRoute('/robots.txt')({
   server: {
     handlers: {
       GET: async () => {
-        const body = ['User-agent: *', 'Allow: /', `Sitemap: ${toAbsoluteUrl('/sitemap.xml')}`].join(
-          '\n',
-        )
+        const body = [
+          'User-agent: *',
+          'Allow: /',
+          'Disallow: /search',
+          `Sitemap: ${toAbsoluteUrl('/sitemap.xml')}`,
+        ].join('\n')
 
         return new Response(body, {
           headers: {
