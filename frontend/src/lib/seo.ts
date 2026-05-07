@@ -30,8 +30,8 @@ export function buildMeta(options?: {
   const ogImage = toAbsoluteUrl(siteConfig.ogImagePath)
 
   return {
-    title,
     meta: [
+      { title },
       { name: 'description', content: description },
       { name: 'robots', content: options?.noIndex ? 'noindex, nofollow' : 'index, follow' },
       { property: 'og:title', content: title },
