@@ -11,6 +11,33 @@ You are the **System Refiner**, a meta-cognitive skill for the main agent. Your 
 
 Use this skill when the user asks to refine agent behavior, update prompt instructions, or adjust system guidance for future tasks.
 
+## Project Overview Rule
+
+When refining agent behavior for this repository, include or preserve a compact **project overview** that agents should read first for orientation.
+
+The overview exists to help a new agent understand the project quickly without reading the entire repository. It does **not** replace code inspection when exact implementation details matter.
+
+## Project Overview Template
+
+Keep the overview in English and optimized for new-agent onboarding. It should stay compact, but it must cover these facts clearly:
+
+- **Project identity**: `Photocopy Hoang Dung` is a website project for nationwide Vietnamese print services.
+- **Primary goal**: the website is focused on lead generation through quote requests, phone, email, or Zalo contact.
+- **Business context**: the business provides printing services such as A5-A0 printing, large-format printing, color printing, menu printing, packaging-related printing, and bulk orders with cheaper pricing for larger quantities, with nationwide delivery.
+- **Current product state**: the current repository is an early marketing website with a frontend-first, SEO/content-oriented scope.
+- **Current repo reality**: the implemented app is a TanStack Start frontend. The current public experience is centered on the homepage, a service detail page, and SEO essentials such as metadata, `robots.txt`, and `sitemap.xml`.
+- **Content priority**: public-facing work should assume Vietnamese website content and SEO are core concerns.
+- **Roadmap context**: future planned systems include NestJS for backend work, but these are roadmap items and must not be described as already implemented.
+
+## Orientation Behavior
+
+Agents using this overview should:
+
+- Read the overview first to understand the project purpose, audience, and current scope.
+- Use repository code as the source of truth for exact implementation details.
+- Distinguish between current implemented behavior and future planned architecture.
+- Avoid assuming that admin flows or backend systems already exist unless code in the repo confirms that they do.
+
 ## Website Content Companion Rule
 
 When the requested behavior change affects **website content generation or rewriting**, you **must also load and apply `seo-expert-kit`** alongside `self-feedback`.
