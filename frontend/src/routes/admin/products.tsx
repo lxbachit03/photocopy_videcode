@@ -297,12 +297,13 @@ function AdminProductsPage() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="flex items-center justify-end gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                          <button
+                          <Link
                             className="rounded p-1.5 text-slate-400 transition-colors hover:bg-[#137fec]/10 hover:text-[#137fec]"
                             title="Sửa"
+                            to="/admin/products/edit"
                           >
                             <span className="material-symbols-outlined text-[20px]">edit</span>
-                          </button>
+                          </Link>
                           <button
                             className="rounded p-1.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-500"
                             title="Xóa"
