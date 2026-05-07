@@ -14,7 +14,7 @@ export const Route = createFileRoute('/admin/products')({
 })
 
 const adminNavItems = [
-  { icon: 'dashboard', label: 'Tổng quan', active: false },
+  { icon: 'dashboard', label: 'Tổng quan', active: false, to: '/admin/dashboard' },
   { icon: 'inventory_2', label: 'Sản phẩm', active: true, to: '/admin/products' },
   { icon: 'category', label: 'Danh mục', active: false, to: '/admin/categories' },
   { icon: 'settings', label: 'Cài đặt', active: false },
