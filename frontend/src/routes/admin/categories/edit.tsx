@@ -1,5 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import { AdminAuthGate } from '../../../lib/AdminAuthGate'
+
 export const Route = createFileRoute('/admin/categories/edit')({
   head: () => ({
     meta: [{ title: 'Chỉnh sửa danh mục - Photocopy Hoàng Dung' }],
@@ -10,7 +12,7 @@ export const Route = createFileRoute('/admin/categories/edit')({
       },
     ],
   }),
-  component: AdminCategoryEditPage,
+  component: AdminCategoryEditRoutePage,
 })
 
 const adminNavItems = [
@@ -19,6 +21,14 @@ const adminNavItems = [
   { icon: 'category', label: 'Danh mục', active: true, to: '/admin/categories' },
   { icon: 'settings', label: 'Cài đặt', active: false },
 ] as const
+
+function AdminCategoryEditRoutePage() {
+  return (
+    <AdminAuthGate>
+      <AdminCategoryEditPage />
+    </AdminAuthGate>
+  )
+}
 
 function AdminCategoryEditPage() {
   return (

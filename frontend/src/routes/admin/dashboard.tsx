@@ -1,5 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import { AdminAuthGate } from '../../lib/AdminAuthGate'
+
 export const Route = createFileRoute('/admin/dashboard')({
   head: () => ({
     meta: [{ title: 'Photocopy Hoàng Dung - Admin Dashboard' }],
@@ -10,7 +12,7 @@ export const Route = createFileRoute('/admin/dashboard')({
       },
     ],
   }),
-  component: AdminDashboardPage,
+  component: AdminDashboardRoutePage,
 })
 
 const adminNavItems = [
@@ -92,6 +94,14 @@ const activities = [
     iconClass: 'bg-blue-50 text-[#137fec]',
   },
 ] as const
+
+function AdminDashboardRoutePage() {
+  return (
+    <AdminAuthGate>
+      <AdminDashboardPage />
+    </AdminAuthGate>
+  )
+}
 
 function AdminDashboardPage() {
   return (

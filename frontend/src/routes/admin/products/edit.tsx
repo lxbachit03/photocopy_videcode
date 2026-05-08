@@ -1,5 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
+import { AdminAuthGate } from '../../../lib/AdminAuthGate'
+
 export const Route = createFileRoute('/admin/products/edit')({
   head: () => ({
     meta: [{ title: 'Chỉnh sửa sản phẩm - Photocopy Hoàng Dung' }],
@@ -10,7 +12,7 @@ export const Route = createFileRoute('/admin/products/edit')({
       },
     ],
   }),
-  component: AdminProductEditPage,
+  component: AdminProductEditRoutePage,
 })
 
 const adminNavItems = [
@@ -21,6 +23,14 @@ const adminNavItems = [
 ] as const
 
 const printFinishes = ['Cán màng mờ', 'Cán màng bóng', 'Ép kim logo', 'Phủ UV định vị'] as const
+
+function AdminProductEditRoutePage() {
+  return (
+    <AdminAuthGate>
+      <AdminProductEditPage />
+    </AdminAuthGate>
+  )
+}
 
 function AdminProductEditPage() {
   return (

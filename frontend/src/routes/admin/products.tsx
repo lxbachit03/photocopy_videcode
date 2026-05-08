@@ -1,5 +1,7 @@
 import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
 
+import { AdminAuthGate } from '../../lib/AdminAuthGate'
+
 export const Route = createFileRoute('/admin/products')({
   head: () => ({
     meta: [{ title: 'Photocopy Hoàng Dung - Quản lý sản phẩm' }],
@@ -10,7 +12,7 @@ export const Route = createFileRoute('/admin/products')({
       },
     ],
   }),
-  component: AdminProductsPage,
+  component: AdminProductsRoutePage,
 })
 
 const adminNavItems = [
@@ -53,6 +55,14 @@ const products = [
     statusTone: 'inactive',
   },
 ] as const
+
+function AdminProductsRoutePage() {
+  return (
+    <AdminAuthGate>
+      <AdminProductsPage />
+    </AdminAuthGate>
+  )
+}
 
 function AdminProductsPage() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })

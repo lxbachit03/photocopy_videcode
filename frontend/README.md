@@ -11,6 +11,8 @@ yarn dev
 
 The app runs from `frontend/` and defaults to port `3000`.
 
+Admin login calls the backend through the dev proxy at `/api`, which forwards to `http://localhost:3001`.
+
 ## Build
 
 ```bash
