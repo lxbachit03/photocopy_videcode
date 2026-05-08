@@ -6,6 +6,8 @@ type LoginResponse =
       accessToken: string
     }
 
+type RefreshResponse = LoginResponse
+
 type LoginCredentials = {
   email: string
   password: string
@@ -59,6 +61,31 @@ export async function loginAdmin(credentials: LoginCredentials) {
   }
 
   setAdminAccessToken(loginResponse.accessToken)
+  return true
+}
+
+export async function refreshAdminAccessToken() {
+  const response = await fetch(`${getApiBaseUrl()}/auth/refresh`, {
+    method: 'POST',
+    credentials: 'include',
+  })
+
+  if (!response.ok) {
+    throw new Error('Refresh request failed')
+  }
+
+  const refreshResponse = (await response.json()) as RefreshResponse
+
+  if (refreshResponse === false) {
+    clearAdminAccessToken()
+    return false
+  }
+
+  if (typeof refreshResponse.accessToken !== 'string' || refreshResponse.accessToken.length === 0) {
+    throw new Error('Invalid refresh response')
+  }
+
+  setAdminAccessToken(refreshResponse.accessToken)
   return true
 }
 

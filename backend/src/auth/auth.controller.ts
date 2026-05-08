@@ -1,5 +1,5 @@
-import { Body, Controller, HttpCode, Post, Res } from '@nestjs/common';
-import type { Response } from 'express';
+import { Body, Controller, HttpCode, Post, Req, Res } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -9,6 +9,15 @@ type LoginResponse =
   | {
       accessToken: string;
     };
+
+const REFRESH_TOKEN_COOKIE_NAME = 'refreshToken';
+
+const refreshTokenCookieOptions = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: process.env.NODE_ENV === 'production',
+  path: '/',
+} as const;
 
 @Controller('auth')
 export class AuthController {
@@ -33,14 +42,61 @@ export class AuthController {
     }
 
     response.cookie('refreshToken', loginResult.refreshToken, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      path: '/auth',
+      ...refreshTokenCookieOptions,
     });
 
     return {
       accessToken: loginResult.accessToken,
     };
   }
+
+  @Post('refresh')
+  @HttpCode(200)
+  async refresh(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<LoginResponse> {
+    const refreshToken = getCookieValue(
+      request.headers.cookie,
+      REFRESH_TOKEN_COOKIE_NAME,
+    );
+    const refreshResult = await this.authService.refresh(refreshToken);
+
+    if (!refreshResult) {
+      response.clearCookie(REFRESH_TOKEN_COOKIE_NAME, {
+        ...refreshTokenCookieOptions,
+      });
+      return false;
+    }
+
+    response.cookie(REFRESH_TOKEN_COOKIE_NAME, refreshResult.refreshToken, {
+      ...refreshTokenCookieOptions,
+    });
+
+    return {
+      accessToken: refreshResult.accessToken,
+    };
+  }
+}
+
+function getCookieValue(cookieHeader: string | undefined, name: string): string | null {
+  if (!cookieHeader) {
+    return null;
+  }
+
+  for (const cookie of cookieHeader.split(';')) {
+    const [cookieName, ...cookieValueParts] = cookie.trim().split('=');
+
+    if (cookieName !== name) {
+      continue;
+    }
+
+    try {
+      return decodeURIComponent(cookieValueParts.join('='));
+    } catch {
+      return cookieValueParts.join('=');
+    }
+  }
+
+  return null;
 }

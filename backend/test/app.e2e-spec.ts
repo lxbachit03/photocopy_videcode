@@ -129,7 +129,94 @@ describe('AppController (e2e)', () => {
         expect(refreshCookie).toBeDefined();
         expect(refreshCookie).toContain('HttpOnly');
         expect(refreshCookie).toContain('SameSite=Lax');
-        expect(refreshCookie).toContain('Path=/auth');
+        expect(refreshCookie).toContain('Path=/');
+      });
+  });
+
+  it('/auth/refresh (POST) returns an access token and rotates the refresh cookie', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({
+        email: ' RefreshUser@Example.TEST ',
+        password: 'plain-password',
+      })
+      .expect(200);
+
+    const loginResponse = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({
+        email: 'refreshuser@example.test',
+        password: 'plain-password',
+      })
+      .expect(200);
+
+    const cookies = loginResponse.headers['set-cookie'];
+    expect(Array.isArray(cookies)).toBe(true);
+
+    const refreshCookie = (cookies as unknown as string[]).find((cookie) =>
+      cookie.startsWith('refreshToken='),
+    );
+    expect(refreshCookie).toBeDefined();
+
+    await request(app.getHttpServer())
+      .post('/auth/refresh')
+      .set('Cookie', refreshCookie ?? '')
+      .expect(200)
+      .expect(({ body, headers }) => {
+        expect(body).toEqual({
+          accessToken: expect.any(String),
+        });
+
+        const rotatedCookies = headers['set-cookie'];
+        expect(Array.isArray(rotatedCookies)).toBe(true);
+
+        const rotatedRefreshCookie = (
+          rotatedCookies as unknown as string[]
+        ).find((cookie) => cookie.startsWith('refreshToken='));
+
+        expect(rotatedRefreshCookie).toBeDefined();
+        expect(rotatedRefreshCookie).toContain('HttpOnly');
+        expect(rotatedRefreshCookie).toContain('SameSite=Lax');
+        expect(rotatedRefreshCookie).toContain('Path=/');
+      });
+  });
+
+  it('/auth/refresh (POST) returns false without a refresh cookie', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/refresh')
+      .expect(200)
+      .expect(({ text, headers }) => {
+        expect(text).toBe('false');
+
+        const cookies = headers['set-cookie'];
+        expect(Array.isArray(cookies)).toBe(true);
+
+        const clearedRefreshCookie = (cookies as unknown as string[]).find(
+          (cookie) => cookie.startsWith('refreshToken='),
+        );
+
+        expect(clearedRefreshCookie).toContain('Expires=Thu, 01 Jan 1970');
+        expect(clearedRefreshCookie).toContain('Path=/');
+      });
+  });
+
+  it('/auth/refresh (POST) returns false and clears an invalid refresh cookie', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/refresh')
+      .set('Cookie', 'refreshToken=invalid-refresh-token')
+      .expect(200)
+      .expect(({ text, headers }) => {
+        expect(text).toBe('false');
+
+        const cookies = headers['set-cookie'];
+        expect(Array.isArray(cookies)).toBe(true);
+
+        const clearedRefreshCookie = (cookies as unknown as string[]).find(
+          (cookie) => cookie.startsWith('refreshToken='),
+        );
+
+        expect(clearedRefreshCookie).toContain('Expires=Thu, 01 Jan 1970');
+        expect(clearedRefreshCookie).toContain('Path=/');
       });
   });
 

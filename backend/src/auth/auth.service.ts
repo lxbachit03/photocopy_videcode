@@ -19,6 +19,8 @@ type LoginResult =
       refreshToken: string;
     };
 
+type RefreshResult = LoginResult;
+
 type JwtPayload = {
   sub: string;
   email: string;
@@ -86,26 +88,57 @@ export class AuthService {
         return false;
       }
 
-      const payload: JwtPayload = {
-        sub: (user as { _id: { toString(): string } })._id.toString(),
+      return await this.createTokenPair({
+        sub: this.getUserId(user),
         email,
-      };
+      });
+    } catch {
+      return false;
+    }
+  }
 
-      const [accessToken, refreshToken] = await Promise.all([
-        this.jwtService.signAsync(payload),
-        this.jwtService.signAsync(payload, {
-          secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
-          expiresIn: this.configService.get<string>(
-            'JWT_REFRESH_EXPIRES_IN',
-            '7d',
-          ) as ms.StringValue,
-        }),
-      ]);
+  async refresh(refreshToken: string | null | undefined): Promise<RefreshResult> {
+    if (!refreshToken) {
+      return false;
+    }
 
-      return {
-        accessToken,
+    try {
+      const payload = await this.jwtService.verifyAsync<Partial<JwtPayload>>(
         refreshToken,
-      };
+        {
+          secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+        },
+      );
+
+      if (
+        typeof payload.sub !== 'string' ||
+        payload.sub.length === 0 ||
+        typeof payload.email !== 'string' ||
+        !EMAIL_PATTERN.test(payload.email)
+      ) {
+        return false;
+      }
+
+      const email = this.normalizeEmail(payload.email);
+      if (!email) {
+        return false;
+      }
+
+      const user = await this.userModel
+        .findOne({
+          _id: payload.sub,
+          email,
+        })
+        .exec();
+
+      if (!user) {
+        return false;
+      }
+
+      return await this.createTokenPair({
+        sub: this.getUserId(user),
+        email,
+      });
     } catch {
       return false;
     }
@@ -117,5 +150,30 @@ export class AuthService {
     }
 
     return email.trim().toLowerCase();
+  }
+
+  private async createTokenPair(payload: JwtPayload): Promise<{
+    accessToken: string;
+    refreshToken: string;
+  }> {
+    const [accessToken, refreshToken] = await Promise.all([
+      this.jwtService.signAsync(payload),
+      this.jwtService.signAsync(payload, {
+        secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+        expiresIn: this.configService.get<string>(
+          'JWT_REFRESH_EXPIRES_IN',
+          '7d',
+        ) as ms.StringValue,
+      }),
+    ]);
+
+    return {
+      accessToken,
+      refreshToken,
+    };
+  }
+
+  private getUserId(user: User): string {
+    return (user as unknown as { _id: { toString(): string } })._id.toString();
   }
 }

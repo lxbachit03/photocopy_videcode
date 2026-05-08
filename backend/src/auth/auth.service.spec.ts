@@ -14,7 +14,7 @@ type UserModelMock = {
 describe('AuthService', () => {
   let authService: AuthService;
   let userModel: UserModelMock;
-  let jwtService: { signAsync: jest.Mock };
+  let jwtService: { signAsync: jest.Mock; verifyAsync: jest.Mock };
   let configService: { get: jest.Mock; getOrThrow: jest.Mock };
 
   beforeEach(async () => {
@@ -26,6 +26,7 @@ describe('AuthService', () => {
     };
     jwtService = {
       signAsync: jest.fn(),
+      verifyAsync: jest.fn(),
     };
     configService = {
       get: jest.fn().mockReturnValue('7d'),
@@ -249,5 +250,97 @@ describe('AuthService', () => {
         password: 'secret-password',
       }),
     ).resolves.toBe(false);
+  });
+
+  it('returns access and rotated refresh tokens for a valid refresh token', async () => {
+    jwtService.verifyAsync.mockResolvedValue({
+      sub: 'user-123',
+      email: 'Test@Example.COM',
+    });
+    userModel.findOne.mockReturnValue({
+      exec: jest.fn().mockResolvedValue({
+        _id: {
+          toString: () => 'user-123',
+        },
+        email: 'test@example.com',
+        passwordHash: 'hash',
+      }),
+    });
+    jwtService.signAsync
+      .mockResolvedValueOnce('new-access-token')
+      .mockResolvedValueOnce('new-refresh-token');
+
+    await expect(authService.refresh('valid-refresh-token')).resolves.toEqual({
+      accessToken: 'new-access-token',
+      refreshToken: 'new-refresh-token',
+    });
+
+    expect(jwtService.verifyAsync).toHaveBeenCalledWith(
+      'valid-refresh-token',
+      {
+        secret: 'refresh-secret',
+      },
+    );
+    expect(userModel.findOne).toHaveBeenCalledWith({
+      _id: 'user-123',
+      email: 'test@example.com',
+    });
+    expect(jwtService.signAsync).toHaveBeenNthCalledWith(1, {
+      sub: 'user-123',
+      email: 'test@example.com',
+    });
+    expect(jwtService.signAsync).toHaveBeenNthCalledWith(
+      2,
+      {
+        sub: 'user-123',
+        email: 'test@example.com',
+      },
+      {
+        secret: 'refresh-secret',
+        expiresIn: '7d',
+      },
+    );
+  });
+
+  it('returns false for missing refresh token', async () => {
+    await expect(authService.refresh(null)).resolves.toBe(false);
+
+    expect(jwtService.verifyAsync).not.toHaveBeenCalled();
+  });
+
+  it('returns false for invalid refresh token', async () => {
+    jwtService.verifyAsync.mockRejectedValue(new Error('invalid token'));
+
+    await expect(authService.refresh('bad-refresh-token')).resolves.toBe(false);
+
+    expect(jwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it('returns false for refresh token with invalid payload', async () => {
+    jwtService.verifyAsync.mockResolvedValue({
+      sub: 'user-123',
+    });
+
+    await expect(authService.refresh('bad-payload-token')).resolves.toBe(false);
+
+    expect(userModel.findOne).not.toHaveBeenCalled();
+    expect(jwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it('returns false when refresh token user no longer exists', async () => {
+    jwtService.verifyAsync.mockResolvedValue({
+      sub: 'missing-user-id',
+      email: 'missing@example.com',
+    });
+
+    await expect(authService.refresh('orphan-refresh-token')).resolves.toBe(
+      false,
+    );
+
+    expect(userModel.findOne).toHaveBeenCalledWith({
+      _id: 'missing-user-id',
+      email: 'missing@example.com',
+    });
+    expect(jwtService.signAsync).not.toHaveBeenCalled();
   });
 });

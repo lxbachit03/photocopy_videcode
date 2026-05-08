@@ -22,7 +22,18 @@ const adminNavItems = [
   { icon: 'settings', label: 'Cài đặt', active: false },
 ] as const
 
-const products = [
+type Product = {
+  name: string
+  details: string
+  category: string
+  price: string
+  unit: string
+  status: string
+  statusTone: 'active' | 'inactive'
+  image?: string
+}
+
+const products: readonly Product[] = [
   {
     name: 'Danh thiếp tiêu chuẩn',
     details: 'Giấy Couche 300gsm, Cán mờ',
