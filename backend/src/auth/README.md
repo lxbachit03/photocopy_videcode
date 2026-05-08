@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This NestJS module owns the current authentication entry point for user registration.
+This NestJS module owns the current authentication entry points for user registration and login.
 
 ## Public API
 
@@ -11,6 +11,10 @@ This NestJS module owns the current authentication entry point for user registra
 - Response: raw boolean
   - `true` when a user is created
   - `false` when validation fails, the email already exists, or persistence fails
+- `POST /auth/login`
+- Request body: `{ "email": string, "password": string }`
+- Response: `{ "accessToken": string }` when credentials are valid, or raw `false` when validation or credential checks fail
+- Successful login also sets an HTTP-only `refreshToken` cookie scoped to `/auth`
 
 ## Current Behavior
 
@@ -21,12 +25,15 @@ This NestJS module owns the current authentication entry point for user registra
 - Hashes the password with bcrypt using salt rounds `10`.
 - Stores users with `email` and `passwordHash`; plaintext passwords are not stored.
 - Uses the `User` Mongoose schema mapped to the `users` collection.
+- Login verifies the submitted password against `passwordHash` with bcrypt.
+- Login signs access tokens with `JWT_SECRET` / `JWT_EXPIRES_IN`.
+- Login signs refresh tokens with `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN` and returns them only through the HTTP-only cookie.
 
 ## Current Non-Scope
 
-This module does not currently implement login, guards, sessions, roles, refresh tokens, frontend integration, or a JWT return from registration.
+This module does not currently implement refresh-token rotation, refresh endpoints, logout, guards, sessions, roles, frontend integration, or a JWT return from registration.
 
-`AuthModule` imports `JwtModule` configuration, but the current `POST /auth/register` behavior returns only a raw boolean and does not issue tokens.
+`POST /auth/register` returns only a raw boolean and does not issue tokens.
 
 ## Agent Guidance
 

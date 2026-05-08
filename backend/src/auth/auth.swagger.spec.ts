@@ -11,6 +11,7 @@ describe('AuthController Swagger', () => {
         {
           provide: AuthService,
           useValue: {
+            login: jest.fn(),
             register: jest.fn(),
           },
         },
@@ -29,6 +30,46 @@ describe('AuthController Swagger', () => {
       $ref: '#/components/schemas/RegisterDto',
     });
     expect(document.components?.schemas?.RegisterDto).toMatchObject({
+      required: ['email', 'password'],
+      properties: {
+        email: {
+          example: 'customer@example.com',
+        },
+        password: {
+          example: 'strong-password',
+        },
+      },
+    });
+
+    await app.close();
+  });
+
+  it('documents the login request body example fields', async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [AuthController],
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            login: jest.fn(),
+            register: jest.fn(),
+          },
+        },
+      ],
+    }).compile();
+    const app = module.createNestApplication();
+    await app.init();
+
+    const document = SwaggerModule.createDocument(app, {});
+    const schema =
+      document.paths['/auth/login']?.post?.requestBody?.content[
+        'application/json'
+      ].schema;
+
+    expect(schema).toEqual({
+      $ref: '#/components/schemas/LoginDto',
+    });
+    expect(document.components?.schemas?.LoginDto).toMatchObject({
       required: ['email', 'password'],
       properties: {
         email: {

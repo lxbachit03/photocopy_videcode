@@ -13,6 +13,9 @@ describe('AppController (e2e)', () => {
   let userModel: Model<User>;
 
   beforeAll(async () => {
+    process.env.JWT_REFRESH_SECRET = 'photocopy_test_refresh_secret';
+    process.env.JWT_REFRESH_EXPIRES_IN = '7d';
+
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
@@ -92,6 +95,63 @@ describe('AppController (e2e)', () => {
       .expect(200)
       .expect(({ text }) => {
         expect(text).toBe('false');
+      });
+  });
+
+  it('/auth/login (POST) returns an access token and sets the refresh cookie', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({
+        email: ' LoginUser@Example.TEST ',
+        password: 'plain-password',
+      })
+      .expect(200);
+
+    await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({
+        email: ' loginuser@example.test ',
+        password: 'plain-password',
+      })
+      .expect(200)
+      .expect(({ body, headers }) => {
+        expect(body).toEqual({
+          accessToken: expect.any(String),
+        });
+
+        const cookies = headers['set-cookie'];
+        expect(Array.isArray(cookies)).toBe(true);
+
+        const refreshCookie = (cookies as unknown as string[]).find((cookie) =>
+          cookie.startsWith('refreshToken='),
+        );
+
+        expect(refreshCookie).toBeDefined();
+        expect(refreshCookie).toContain('HttpOnly');
+        expect(refreshCookie).toContain('SameSite=Lax');
+        expect(refreshCookie).toContain('Path=/auth');
+      });
+  });
+
+  it('/auth/login (POST) returns false for invalid credentials', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({
+        email: ' FailedLogin@Example.TEST ',
+        password: 'plain-password',
+      })
+      .expect(200);
+
+    await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({
+        email: 'failedlogin@example.test',
+        password: 'wrong-password',
+      })
+      .expect(200)
+      .expect(({ text, headers }) => {
+        expect(text).toBe('false');
+        expect(headers['set-cookie']).toBeUndefined();
       });
   });
 
