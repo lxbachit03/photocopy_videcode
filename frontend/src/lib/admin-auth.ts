@@ -89,6 +89,21 @@ export async function refreshAdminAccessToken() {
   return true
 }
 
+export async function logoutAdmin() {
+  try {
+    const response = await fetch(`${getApiBaseUrl()}/auth/logout`, {
+      method: 'POST',
+      credentials: 'include',
+    })
+
+    if (!response.ok) {
+      throw new Error('Logout request failed')
+    }
+  } finally {
+    clearAdminAccessToken()
+  }
+}
+
 function getApiBaseUrl() {
   return import.meta.env.VITE_API_BASE_URL || defaultApiBaseUrl
 }

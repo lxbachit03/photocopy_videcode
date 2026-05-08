@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { AdminAuthGate } from '../../../lib/AdminAuthGate'
+import { AdminLogoutButton } from '../../../lib/AdminLogoutButton'
 
 export const Route = createFileRoute('/admin/categories/edit')({
   head: () => ({
@@ -71,10 +72,7 @@ function AdminCategoryEditPage() {
           </nav>
 
           <div className="mt-auto border-t border-slate-100 pt-6">
-            <button className="flex w-full items-center justify-center gap-2 rounded-md bg-[#137fec] py-2.5 font-bold text-white shadow-md transition-all hover:-translate-y-px">
-              <span className="material-symbols-outlined text-[20px]">support_agent</span>
-              <span>Hỗ trợ kỹ thuật</span>
-            </button>
+            <AdminLogoutButton className="flex w-full items-center justify-center gap-2 rounded-md bg-[#137fec] py-2.5 font-bold text-white shadow-md transition-all hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-60" />
             <div className="mt-6 flex items-center gap-3 px-2">
               <img
                 alt="Admin Avatar"

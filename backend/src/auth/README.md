@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This NestJS module owns the current authentication entry points for user registration and login.
+This NestJS module owns the current authentication entry points for user registration, login, refresh, and logout.
 
 ## Public API
 
@@ -19,6 +19,10 @@ This NestJS module owns the current authentication entry points for user registr
 - Request body: none
 - Response: `{ "accessToken": string }` when the refresh cookie is valid, or raw `false` when the cookie is missing, invalid, expired, or references a missing user
 - Successful refresh rotates the HTTP-only `refreshToken` cookie
+- `POST /auth/logout`
+- Request body: none
+- Response: raw `true`
+- Clears the HTTP-only `refreshToken` cookie
 
 ## Current Behavior
 
@@ -33,10 +37,11 @@ This NestJS module owns the current authentication entry points for user registr
 - Login signs access tokens with `JWT_SECRET` / `JWT_EXPIRES_IN`.
 - Login signs refresh tokens with `JWT_REFRESH_SECRET` / `JWT_REFRESH_EXPIRES_IN` and returns them only through the HTTP-only cookie.
 - Refresh verifies the `refreshToken` cookie with `JWT_REFRESH_SECRET`, confirms the user still exists, signs a new access token, and rotates the refresh cookie.
+- Logout clears the `refreshToken` cookie and does not require a request body or an existing cookie.
 
 ## Current Non-Scope
 
-This module does not currently implement logout, refresh-token database storage, token revocation, guards, sessions, roles, or a JWT return from registration.
+This module does not currently implement refresh-token database storage, token revocation, guards, sessions, roles, or a JWT return from registration.
 
 `POST /auth/register` returns only a raw boolean and does not issue tokens.
 

@@ -256,6 +256,12 @@ function HomePage() {
             >
               <span>Nhận báo giá</span>
             </a>
+            <Link
+              className="hidden h-10 items-center justify-center rounded-lg border border-[#0f5fcc]/30 px-3 text-sm font-bold text-[#0f5fcc] transition-colors hover:border-[#0f5fcc] hover:bg-[#eef6ff] sm:flex"
+              to="/admin/login"
+            >
+              Đăng nhập
+            </Link>
             <a
               aria-label="Chat Zalo với Photocopy Hoàng Dung"
               className="flex size-10 items-center justify-center rounded-full border border-[var(--card-border)] bg-white text-text-main"

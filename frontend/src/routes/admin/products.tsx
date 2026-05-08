@@ -1,6 +1,7 @@
 import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
 
 import { AdminAuthGate } from '../../lib/AdminAuthGate'
+import { AdminLogoutButton } from '../../lib/AdminLogoutButton'
 
 export const Route = createFileRoute('/admin/products')({
   head: () => ({
@@ -147,10 +148,7 @@ function AdminProductsPage() {
             </div>
           </div>
 
-          <button className="flex w-full items-center justify-center gap-2 rounded-sm bg-slate-100 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#137fec]">
-            <span className="material-symbols-outlined text-[18px]">support_agent</span>
-            <span>Hỗ trợ kỹ thuật</span>
-          </button>
+          <AdminLogoutButton className="flex w-full items-center justify-center gap-2 rounded-sm bg-slate-100 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#137fec] disabled:cursor-not-allowed disabled:opacity-60" />
         </div>
       </nav>
 

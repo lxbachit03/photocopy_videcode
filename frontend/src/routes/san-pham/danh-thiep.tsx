@@ -122,6 +122,12 @@ function ServiceDetailPage() {
             >
               Nhận báo giá
             </a>
+            <Link
+              className="hidden h-10 items-center justify-center rounded-lg border border-[#0f5fcc]/30 px-3 text-sm font-bold leading-normal text-[#0f5fcc] transition-colors hover:border-[#0f5fcc] hover:bg-[#eef6ff] sm:flex"
+              to="/admin/login"
+            >
+              Đăng nhập
+            </Link>
           </div>
         </div>
       </header>

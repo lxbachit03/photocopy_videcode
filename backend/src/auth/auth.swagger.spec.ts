@@ -111,4 +111,30 @@ describe('AuthController Swagger', () => {
 
     await app.close();
   });
+
+  it('documents the logout endpoint without a request body', async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [AuthController],
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            login: jest.fn(),
+            refresh: jest.fn(),
+            register: jest.fn(),
+          },
+        },
+      ],
+    }).compile();
+    const app = module.createNestApplication();
+    await app.init();
+
+    const document = SwaggerModule.createDocument(app, {});
+    const operation = document.paths['/auth/logout']?.post;
+
+    expect(operation).toBeDefined();
+    expect(operation?.requestBody).toBeUndefined();
+
+    await app.close();
+  });
 });

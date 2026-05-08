@@ -220,6 +220,45 @@ describe('AppController (e2e)', () => {
       });
   });
 
+  it('/auth/logout (POST) returns true and clears the refresh cookie', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/logout')
+      .set('Cookie', 'refreshToken=valid-looking-refresh-token')
+      .expect(200)
+      .expect(({ text, headers }) => {
+        expect(text).toBe('true');
+
+        const cookies = headers['set-cookie'];
+        expect(Array.isArray(cookies)).toBe(true);
+
+        const clearedRefreshCookie = (cookies as unknown as string[]).find(
+          (cookie) => cookie.startsWith('refreshToken='),
+        );
+
+        expect(clearedRefreshCookie).toContain('Expires=Thu, 01 Jan 1970');
+        expect(clearedRefreshCookie).toContain('Path=/');
+      });
+  });
+
+  it('/auth/logout (POST) returns true without a refresh cookie', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/logout')
+      .expect(200)
+      .expect(({ text, headers }) => {
+        expect(text).toBe('true');
+
+        const cookies = headers['set-cookie'];
+        expect(Array.isArray(cookies)).toBe(true);
+
+        const clearedRefreshCookie = (cookies as unknown as string[]).find(
+          (cookie) => cookie.startsWith('refreshToken='),
+        );
+
+        expect(clearedRefreshCookie).toContain('Expires=Thu, 01 Jan 1970');
+        expect(clearedRefreshCookie).toContain('Path=/');
+      });
+  });
+
   it('/auth/login (POST) returns false for invalid credentials', async () => {
     await request(app.getHttpServer())
       .post('/auth/register')

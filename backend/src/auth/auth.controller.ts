@@ -77,6 +77,16 @@ export class AuthController {
       accessToken: refreshResult.accessToken,
     };
   }
+
+  @Post('logout')
+  @HttpCode(200)
+  logout(@Res({ passthrough: true }) response: Response): boolean {
+    response.clearCookie(REFRESH_TOKEN_COOKIE_NAME, {
+      ...refreshTokenCookieOptions,
+    });
+
+    return true;
+  }
 }
 
 function getCookieValue(cookieHeader: string | undefined, name: string): string | null {
