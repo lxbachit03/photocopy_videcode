@@ -1,0 +1,45 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { SwaggerModule } from '@nestjs/swagger';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+
+describe('AuthController Swagger', () => {
+  it('documents the register request body example fields', async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [AuthController],
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            register: jest.fn(),
+          },
+        },
+      ],
+    }).compile();
+    const app = module.createNestApplication();
+    await app.init();
+
+    const document = SwaggerModule.createDocument(app, {});
+    const schema =
+      document.paths['/auth/register']?.post?.requestBody?.content[
+        'application/json'
+      ].schema;
+
+    expect(schema).toEqual({
+      $ref: '#/components/schemas/RegisterDto',
+    });
+    expect(document.components?.schemas?.RegisterDto).toMatchObject({
+      required: ['email', 'password'],
+      properties: {
+        email: {
+          example: 'customer@example.com',
+        },
+        password: {
+          example: 'strong-password',
+        },
+      },
+    });
+
+    await app.close();
+  });
+});

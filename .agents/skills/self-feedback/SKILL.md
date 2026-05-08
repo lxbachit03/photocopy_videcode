@@ -24,10 +24,19 @@ Keep the overview in English and optimized for new-agent onboarding. It should s
 - **Project identity**: `Photocopy Hoang Dung` is a website project for nationwide Vietnamese print services.
 - **Primary goal**: the website is focused on lead generation through quote requests, phone, email, or Zalo contact.
 - **Business context**: the business provides printing services such as A5-A0 printing, large-format printing, color printing, menu printing, packaging-related printing, and bulk orders with cheaper pricing for larger quantities, with nationwide delivery.
-- **Current product state**: the current repository is an early marketing website with a frontend-first, SEO/content-oriented scope.
-- **Current repo reality**: the implemented app is a TanStack Start frontend. The current public experience is centered on the homepage, a service detail page, and SEO essentials such as metadata, `robots.txt`, and `sitemap.xml`.
+- **Current product state**: the current repository is an early marketing website with a TanStack Start frontend, SEO/content-oriented public pages, and a NestJS backend beginning to support application behavior.
+- **Current repo reality**: the implemented app includes a TanStack Start frontend and a NestJS backend. The current public experience is centered on the homepage, a service detail page, and SEO essentials such as metadata, `robots.txt`, and `sitemap.xml`.
+- **Backend context**: the backend currently includes an auth module with `POST /auth/register` for registration using email/password input and a raw boolean response.
 - **Content priority**: public-facing work should assume Vietnamese website content and SEO are core concerns.
-- **Roadmap context**: future planned systems include NestJS for backend work, but these are roadmap items and must not be described as already implemented.
+- **Roadmap context**: future backend capabilities beyond the implemented code must not be described as already available.
+
+## Module README Orientation Rule
+
+For any backend module work, first check for a `README.md` inside the target module, such as `backend/src/auth/README.md`. This rule applies to future backend modules too, not only the current auth module.
+
+Treat module README files as onboarding summaries, not replacements for code inspection. Repository code and tests remain the source of truth for exact behavior.
+
+Keep module README files compact and English. When adding a meaningful backend module, create a module-local README as part of the module's onboarding surface. Update the relevant module README when public API, data or security behavior, configuration assumptions, or test coverage changes.
 
 ## Orientation Behavior
 
